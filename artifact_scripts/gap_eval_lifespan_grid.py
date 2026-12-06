@@ -344,6 +344,40 @@ def stage_analyze(jobs, out_dir, scenarios):
 
     print(f"\n[6A analyze] wrote sorted graph-ready CSV ({len(rows)} rows): {summary_csv}")
 
+    # Also export compact per-flow FCT table for CDF plotting
+    per_flow_csv = out_dir / "per_flow_fcts.csv"
+    flow_rows = []
+    for j in jobs:
+        if not j["csv_path"].exists():
+            continue
+        with open(j["csv_path"], newline="") as f:
+            for row in csv.DictReader(f):
+                fin = float(row["finish_time_us"])
+                st = float(row["start_time_us"])
+                if fin >= 0:
+                    flow_rows.append({
+                        "scenario": j["scenario"],
+                        "ack_ratio": j["ack_ratio"],
+                        "algo": j["algo"],
+                        "lifespan": j["lifespan"],
+                        "seed": j["seed"],
+                        "flow_id": int(row["flow_id"]),
+                        "fct_us": round(fin - st, 3),
+                    })
+    flow_rows.sort(key=lambda r: (
+        scen_order.get(r["scenario"], 99),
+        r["seed"],
+        r["ack_ratio"],
+        0 if r["algo"] == "oblivious" else 1,
+        r["lifespan"],
+        r["fct_us"],
+    ))
+    with open(per_flow_csv, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["scenario", "ack_ratio", "algo", "lifespan", "seed", "flow_id", "fct_us"])
+        w.writeheader()
+        w.writerows(flow_rows)
+    print(f"[6A analyze] wrote per-flow FCT CSV ({len(flow_rows)} rows): {per_flow_csv}")
+
 
 def main():
     ap = argparse.ArgumentParser(description="[GAP-REPS] Stage 6A: 5x5 Lifespan x ACK Coalescing Grid + OPS")
