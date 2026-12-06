@@ -5,28 +5,19 @@
 Direct parallel to Stage 6A (Lifespan L x ACK Coalescing Ratio):
   - Topology     : fat_tree_32_1os_2t_400g.topo (32 hosts, 2-tier, 400 Gbps, base_rtt = 8.33 us)
   - Workload     : 2-round periodic 2 MiB inter-ToR permutation (identical src->dst pairs recur after gap)
-  - Coalescing   : 4:1 (-sack_threshold 16000) — Stage 6A realistic operating regime
   - TTL / RTT    : OPS | TTL=inf (Base) | 1x (8.3 us) | 1.6x (13.3 us) | 2x (16.7 us) | 5x (41.7 us) | 25x (208.3 us)
   - Unaligned Gaps (each sits strictly BETWEEN two TTLs):
                    0 us (continuous) | 12 us | 25 us | 100 us | 400 us
-  - 4 Scenarios  :
-      1. benign_asym     (L=1, -failed 2 -down_ratio 0.25, no hard failure)
-                         -> isolates lower-bound false-eviction cliff at small TTL/RTT
-      2. midgap_fail_L1  (L=1, 10% cables fail at midpoint of gap, -disable_trim)
-                         -> isolates pure freshness staircase across unaligned gaps
-      3. midgap_fail_L4  (L=4, 10% cables fail at midpoint of gap, -disable_trim)
-                         -> tests combined (L=4 + TTL) preventing lifespan staleness amplification
-      4. midgap_rec_L1   (L=1, 10% cables fail at t=5us during R0, recover at midpoint of gap)
-                         -> tests Option B immediate freeze exit across TTL/RTT x gap
-  - Total        : 4 x 5 x 7 = 140 runs (~10-20 s on 32-core CloudLab at --jobs 16)
+  - 3 Scenarios  (pure freshness, L=1, 1:1 ACKs — full 100-entry buffer, parallel to Stage 6A's 3-row grid):
+      1. benign_asym  (1:1 ACKs, L=1, -failed 2 -down_ratio 0.25, no hard failure)
+                      -> full 100-entry buffer isolates lower-bound mid-flow false-eviction cliff
+      2. midgap_fail  (1:1 ACKs, L=1, 1 spine switch fails at gap midpoint, -disable_trim)
+                      -> full 100-entry buffer hit by 25% spine outage isolates pure freshness staircase
+      3. midgap_rec   (1:1 ACKs, L=1, 1 spine switch fails at t=5us, recovers at gap midpoint,
+                       -exit_freeze 150000000) -> tests Option B immediate freeze exit on recovery
 
-Output layout (dedicated directory, never overwrites Stage 6A or smoke):
-  results/eval_6b_ttl_grid/
-    generated/*.{cm,txt}
-    runs/<run_name>.{log,csv,json}
-    sim/<scenario>/gap<G>us/failures_input/saved/...
-    summary.csv        (includes BOTH overall and Round-0 vs Round-1 split metrics!)
-    per_flow_fcts.csv  (includes round index 0/1 for post-gap CDFs!)
+  Hygiene fix: failure caches are primed by a disposable pass so `base` (TTL=inf) and all
+  `1x..25x` runs load the exact same saved failure file with identical RNG state.
 """
 
 import argparse
@@ -56,13 +47,10 @@ COMMON_400G_ARGS = [
     "-ecn", "25", "76",
     "-q", "101",
     "-cwnd", "152",
-    "-sack_threshold", "16000",  # 4:1 ACK coalescing
 ]
 
-# 5 unaligned idle gap durations sitting strictly between the 5 TTL multipliers
 GAP_US_LIST = [0, 12, 25, 100, 400]
 
-# (label, ttl_mult, ttl_us)  — ttl_mult=0 means baseline (TTL=inf), -1 means OPS
 TTL_SPECS = [
     ("ops",    -1.0, 0.0),
     ("base",    0.0, 0.0),
@@ -76,33 +64,29 @@ TTL_SPECS = [
 SCENARIOS = {
     "benign_asym": {
         "lifespan": 1,
-        "r0_end_us": 180,  # Asym R0 slowest flow finishes ~140-170 us
+        "sack": 4000,   # 1:1 ACKs -> full 100-entry buffer during active flow
+        "r0_end_us": 110,
         "extra": ["-connections_mapping", "-failed", "2", "-down_ratio", "0.25"],
         "fail_mode": None,
     },
-    "midgap_fail_L1": {
+    "midgap_fail": {
         "lifespan": 1,
-        "r0_end_us": 58,   # Symmetric 2 MiB R0 finishes tightly ~52-55 us
+        "sack": 4000,   # 1:1 ACKs -> full 100-entry buffer
+        "r0_end_us": 56,
         "extra": ["-connections_mapping", "-disable_trim"],
-        "fail_mode": "midgap_fail",
+        "fail_mode": "midgap_switch_fail",
     },
-    "midgap_fail_L4": {
-        "lifespan": 4,
-        "r0_end_us": 58,
-        "extra": ["-connections_mapping", "-disable_trim"],
-        "fail_mode": "midgap_fail",
-    },
-    "midgap_rec_L1": {
+    "midgap_rec": {
         "lifespan": 1,
-        "r0_end_us": 125,  # Failed R0 finishes ~90-115 us
-        "extra": ["-connections_mapping", "-disable_trim"],
-        "fail_mode": "midgap_recover",
+        "sack": 4000,   # 1:1 ACKs + 150 us freeze timer for Option B recovery test
+        "r0_end_us": 110,
+        "extra": ["-connections_mapping", "-disable_trim", "-exit_freeze", "150000000"],
+        "fail_mode": "midgap_switch_recover",
     },
 }
 
 
 def write_two_round_cm(path: Path, n_nodes: int, r1_start_us: float, size_bytes: int):
-    """2-round stride-N/2 inter-ToR permutation: Round 0 warms cache, Round 1 starts after idle gap."""
     half = n_nodes // 2
     pairs = [(i, (i + half) % n_nodes) for i in range(n_nodes)]
     r1_ps = int(round(r1_start_us * 1_000_000))
@@ -119,7 +103,6 @@ def write_two_round_cm(path: Path, n_nodes: int, r1_start_us: float, size_bytes:
 
 
 def write_cable_fail(path: Path, start_us: float, duration_us: float = 0.0, max_percent: float = 0.10):
-    """Write failuregenerator config (picoseconds; Period=0 fails max_percent cables together)."""
     lines = [
         "Cable-Fail: ON",
         f"Cable-Fail-Start-After: {int(round(start_us * 1_000_000))}",
@@ -130,6 +113,22 @@ def write_cable_fail(path: Path, start_us: float, duration_us: float = 0.0, max_
         lines += [
             "Cable-Fail-Duration: ON",
             f"Cable-Fail-Duration-Time: {int(round(duration_us * 1_000_000))}",
+        ]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
+
+
+def write_switch_fail(path: Path, start_us: float, duration_us: float = 0.0):
+    lines = [
+        "Switch-Fail: ON",
+        f"Switch-Fail-Start-After: {int(round(start_us * 1_000_000))}",
+        "Switch-Fail-Period: 1000000000000000000",
+        "Switch-Fail-Max-Percent: 1",
+    ]
+    if duration_us > 0:
+        lines += [
+            "Switch-Fail-Duration: ON",
+            f"Switch-Fail-Duration-Time: {int(round(duration_us * 1_000_000))}",
         ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")
@@ -146,6 +145,7 @@ def build_jobs(binary, out_dir, scenarios, seeds):
     for scen_name in scenarios:
         scfg = SCENARIOS[scen_name]
         lv = scfg["lifespan"]
+        sack = scfg["sack"]
         r0_end = scfg["r0_end_us"]
 
         for gap_us in GAP_US_LIST:
@@ -154,15 +154,19 @@ def build_jobs(binary, out_dir, scenarios, seeds):
             write_two_round_cm(cm_path, 32, r1_start, size_bytes)
 
             fpath = None
-            if scfg["fail_mode"] == "midgap_fail":
+            if scfg["fail_mode"] == "midgap_switch_fail":
                 t_fail = r0_end + (gap_us / 2.0)
-                fpath = gen / f"{scen_name}__gap{gap_us}us_fail.txt"
+                fpath = gen / f"{scen_name}__gap{gap_us}us_swfail.txt"
+                write_switch_fail(fpath, start_us=t_fail, duration_us=0.0)
+            elif scfg["fail_mode"] == "midgap_cable_fail":
+                t_fail = r0_end + (gap_us / 2.0)
+                fpath = gen / f"{scen_name}__gap{gap_us}us_cbfail.txt"
                 write_cable_fail(fpath, start_us=t_fail, duration_us=0.0, max_percent=0.10)
-            elif scfg["fail_mode"] == "midgap_recover":
+            elif scfg["fail_mode"] == "midgap_switch_recover":
                 t_fail = 5.0
                 t_rec = r0_end + (gap_us / 2.0)
-                fpath = gen / f"{scen_name}__gap{gap_us}us_rec.txt"
-                write_cable_fail(fpath, start_us=t_fail, duration_us=(t_rec - t_fail), max_percent=0.10)
+                fpath = gen / f"{scen_name}__gap{gap_us}us_swrec.txt"
+                write_switch_fail(fpath, start_us=t_fail, duration_us=(t_rec - t_fail))
 
             scen_gap_dir = out_dir / "sim" / scen_name / f"gap{gap_us}us"
 
@@ -192,6 +196,7 @@ def build_jobs(binary, out_dir, scenarios, seeds):
                     cmd = (
                         [str(binary), "-topo", str(topo), "-tm", str(cm_path.resolve()),
                          "-end", "90000", "-seed", str(seed),
+                         "-sack_threshold", str(sack),
                          "-load_balancing_algo", algo]
                         + list(scfg["extra"])
                         + (["-failures_input", str(fpath.resolve()), "-other_location"] if fpath else [])
@@ -207,6 +212,7 @@ def build_jobs(binary, out_dir, scenarios, seeds):
                         "ttl_mult": ttl_mult,
                         "ttl_us": ttl_us,
                         "lifespan": 0 if algo == "oblivious" else lv,
+                        "sack": sack,
                         "algo": "oblivious" if algo == "oblivious" else "reps",
                         "policy": policy_name,
                         "seed": seed,
@@ -219,6 +225,24 @@ def build_jobs(binary, out_dir, scenarios, seeds):
                         "expected_flow_pkts": expected_pkts,
                     })
     return jobs
+
+
+def run_prime(job, timeout_s, dry_run):
+    """Disposable priming pass that generates saved_cable/saved_switch once without polluting `base` RNG."""
+    prime_cwd = job["scen_gap_dir"] / "_prime"
+    # Strip -reps_stats_csv from priming command
+    cmd = list(job["cmd"])
+    if "-reps_stats_csv" in cmd:
+        idx = cmd.index("-reps_stats_csv")
+        cmd = cmd[:idx] + cmd[idx + 2:]
+    if dry_run:
+        print("  [prime] $ " + " ".join(cmd))
+        return 0, 0.0
+    prime_cwd.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    with open(prime_cwd / "prime.log", "w") as log:
+        rc = subprocess.run(cmd, cwd=prime_cwd, stdout=log, stderr=subprocess.STDOUT, timeout=timeout_s).returncode
+    return rc, time.time() - t0
 
 
 def run_one(job, out_dir, timeout_s, dry_run):
@@ -242,8 +266,8 @@ def run_one(job, out_dir, timeout_s, dry_run):
     meta = {
         "scenario": job["scenario"], "gap_us": job["gap_us"],
         "ttl_label": job["ttl_label"], "ttl_mult": job["ttl_mult"], "ttl_us": job["ttl_us"],
-        "lifespan": job["lifespan"], "seed": job["seed"], "rc": rc, "wall_s": round(dt, 2),
-        "cmd": job["cmd"],
+        "lifespan": job["lifespan"], "sack": job["sack"], "seed": job["seed"],
+        "rc": rc, "wall_s": round(dt, 2), "cmd": job["cmd"],
     }
     meta_path.write_text(json.dumps(meta, indent=2))
     return rc, dt
@@ -260,32 +284,31 @@ def stage_run(jobs, out_dir, max_jobs, timeout_s, dry_run, fresh_failures):
                 shutil.rmtree(cache)
             cache.mkdir(parents=True, exist_ok=True)
 
-    # Prime failure cache once per (scenario, gap_us) using ttl_label == "base"
-    phase1, seen = [], set()
+    # Disposable priming pass once per (scenario, gap_us) so ALL measured runs load saved failures identically
+    primes, seen = [], set()
     for j in jobs:
         if j["has_failures"] and j["scen_gap_dir"] not in seen and j["ttl_label"] == "base":
             seen.add(j["scen_gap_dir"])
             cache = j["scen_gap_dir"] / "failures_input" / "saved"
             if dry_run or not any(cache.glob("saved_*")):
-                phase1.append(j)
-    phase2 = [j for j in jobs if j not in phase1]
+                primes.append(j)
 
     t_start = time.time()
     with ThreadPoolExecutor(max_workers=max(1, max_jobs)) as ex:
-        if phase1:
-            print(f"[6B run] priming failure caches ({len(phase1)} runs)")
-            for j, f in [(j, ex.submit(run_one, j, out_dir, timeout_s, dry_run)) for j in phase1]:
+        if primes:
+            print(f"[6B run] priming failure caches ({len(primes)} disposable passes)")
+            for j, f in [(j, ex.submit(run_prime, j, timeout_s, dry_run)) for j in primes]:
                 rc, dt = f.result()
                 if not dry_run:
-                    print(f"  prime {j['name']:46s} rc={rc} ({dt:.1f}s)")
-        if phase2:
-            print(f"[6B run] executing main grid ({len(phase2)} runs)")
-            done_cnt = 0
-            for j, f in [(j, ex.submit(run_one, j, out_dir, timeout_s, dry_run)) for j in phase2]:
-                rc, dt = f.result()
-                done_cnt += 1
-                if not dry_run and (done_cnt % 15 == 0 or done_cnt == len(phase2) or rc != 0):
-                    print(f"  [{done_cnt:3d}/{len(phase2)}] {j['name']:46s} rc={rc} ({dt:.1f}s)")
+                    print(f"  prime {j['scenario']}/gap{j['gap_us']}us rc={rc} ({dt:.1f}s)")
+
+        print(f"[6B run] executing all {len(jobs)} measured runs (identical cached failures)")
+        done_cnt = 0
+        for j, f in [(j, ex.submit(run_one, j, out_dir, timeout_s, dry_run)) for j in jobs]:
+            rc, dt = f.result()
+            done_cnt += 1
+            if not dry_run and (done_cnt % 20 == 0 or done_cnt == len(jobs) or rc != 0):
+                print(f"  [{done_cnt:3d}/{len(jobs)}] {j['name']:48s} rc={rc} ({dt:.1f}s)")
     if not dry_run:
         print(f"[6B run] finished all {len(jobs)} runs in {time.time() - t_start:.1f}s")
 
@@ -357,6 +380,7 @@ def parse_job(job, out_dir):
         "algo": job["algo"],
         "policy": job["policy"],
         "lifespan": job["lifespan"],
+        "sack": job["sack"],
         "seed": job["seed"],
         "n_flows": len(all_fcts),
         "unfinished": unfinished,
@@ -416,8 +440,8 @@ def stage_analyze(jobs, out_dir, scenarios):
 
     summary_csv = out_dir / "summary.csv"
     fields = [
-        "scenario", "gap_us", "ttl_label", "ttl_mult", "ttl_us", "algo", "policy", "lifespan", "seed",
-        "n_flows", "unfinished",
+        "scenario", "gap_us", "ttl_label", "ttl_mult", "ttl_us", "algo", "policy",
+        "lifespan", "sack", "seed", "n_flows", "unfinished",
         "r0_avg_fct_us", "r0_p99_fct_us", "r0_max_fct_us",
         "r1_avg_fct_us", "r1_median_fct_us", "r1_p99_fct_us", "r1_max_fct_us",
         "all_avg_fct_us", "all_p99_fct_us",
@@ -437,8 +461,9 @@ def stage_analyze(jobs, out_dir, scenarios):
         else:
             print_pivot(rows, scen, "drops", "Total Packet Drops")
             print_pivot(rows, scen, "r1_stale_ev", "Round-1 Stale Evictions")
+            if scen == "midgap_rec":
+                print_pivot(rows, scen, "r1_freeze_exits", "Round-1 Option-B Freeze Exits")
 
-    # Export per-flow FCTs with round tag (0 or 1) for CDF plotting
     per_flow_csv = out_dir / "per_flow_fcts.csv"
     flow_rows = []
     for j in jobs:

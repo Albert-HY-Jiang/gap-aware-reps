@@ -76,12 +76,12 @@ All Phase 6 stages include **`oblivious` (OPS)** alongside `baseline` REPS as a 
   - 3 scenarios: `sym`, `asym` (`-failed 4 -down_ratio 0.25`), `fail5pct` (`5_percent_failed_cables.txt` + `-disable_trim`).
   - 5 ACK coalescing ratios `{1:1, 2:1, 4:1, 8:1, 16:1}` x (`oblivious` + REPS `L in {1, 2, 4, 8, 16}`) = **90 runs** (70.0 s).
   - Result: Under drain-to-zero reuse, `L = 2..4` is the Pareto sweet spot (cuts `asym` P99 by 24–35% and `fail5pct` drops by 50–79% with minimal `sym` overhead); `L >= 8` spikes `sym` ECN marks up to 7.2x via consecutive back-to-back microbursts.
-- **Stage 6B — Full `5 x 5` Freshness (`TTL / base_rtt`) x Unaligned Idle Gap Grid + Oblivious Baseline (`artifact_scripts/gap_eval_ttl_grid.py` -> `results/eval_6b_ttl_grid/`):**
-  - 32-host 2-tier 400G fat tree (`base_rtt = 8.33 us`), 2-round `2 MiB` bursts, `4:1` ACK coalescing (`-sack_threshold 16000`).
+- **Stage 6B — Full `5 x 5` Pure Freshness (`TTL / base_rtt`) x Unaligned Idle Gap Grid + Oblivious Baseline (`artifact_scripts/gap_eval_ttl_grid.py` -> `results/eval_6b_ttl_grid_v2/`):**
+  - 32-host 2-tier 400G fat tree (`base_rtt = 8.33 us`), 2-round `2 MiB` bursts, `1:1` ACKs (`L=1`, full 100-entry buffer, disposable failure-cache priming for exact RNG parity).
   - 5 RTT-scaled TTL multipliers (`1x, 1.6x, 2x, 5x, 25x base_rtt` = `8.3, 13.3, 16.7, 41.7, 208.3 us`) + `TTL=inf` (baseline) + `oblivious` (OPS).
   - 5 unaligned idle gaps sitting strictly *between* TTLs (`0, 12, 25, 100, 400 us`), with mid-gap failure/recovery timed at the midpoint of each idle window.
-  - 4 panels: `benign_asym` (`L=1`, isolates lower-bound false-eviction cliff), `midgap_fail_L1` (`L=1`, pure freshness), `midgap_fail_L4` (`L=4`, combined), `midgap_rec_L1` (`L=1`, Option B immediate freeze exit) = **140 runs** (~10–20 s).
-- **Stage 6C — Paper-Aligned Workloads, Flow Sizes & Topologies (`artifact_scripts/gap_eval_workloads.py` -> `results/eval_6c_workloads/`):**
+  - 3 pure-freshness panels (parallel to Stage 6A's 3-row heatmap): `benign_asym` (isolates lower-bound false-eviction cliff), `midgap_fail` (1 spine switch outage at gap midpoint), `midgap_rec` (1 spine switch recovers at gap midpoint, `-exit_freeze 150000000`, exercises Option B) = **105 runs** (~15 s).
+- **Stage 6C — Combined (`Lifespan + Freshness`) Showcase & Paper-Aligned Workloads (`artifact_scripts/gap_eval_workloads.py` -> `results/eval_6c_workloads/`):**
   - Uses empirically derived `(L*, k* x base_rtt)` from Stages 6A & 6B at `4:1` coalescing alongside `baseline_1to1` (original paper reference) and `oblivious`, across:
     - Flow sizes (`512 KB, 4 MiB, 8 MiB, 16 MiB` + periodic short/medium/long bursts).
     - Paper traffic patterns (Permutation, Tornado, 32-to-1 Incast, All-to-All, Periodic Ring AllReduce).
