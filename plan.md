@@ -65,3 +65,23 @@ Added unified 4-mode evaluation & regression runner `artifact_scripts/gap_eval_p
    - `lifespan` (128-host asym, 1:1 vs 16:1): confirmed `freshness_T100` adds zero steady-state overhead (`StaleEv = 0`); at 16:1, `L=16` cuts P99/Max FCT (`635.4 -> 482.2 us` / `691.2 -> 502.6 us`) while trading off Avg FCT (`216.9 -> 299.8 us`) due to 16-packet drain-to-zero bursts.
    - `freshness` (32-host, 500 us gap): evicted 488 stale EVs in `midfail` and 280–456 in `recover`; Option B cut Avg FCT in `recover` (`104.6 -> 100.4 us`); `combined` achieved lowest drops in `midfail` (`223`).
    - `combined` (32-host, 500 us gap + 16:1 coalescing + mid-gap cable fail + asym): `lifespan_L16` alone amplified stale EVs catastrophically (`8,684` drops, `786.0 us` Max FCT, 2 flows unfinished); `combined_L16_T200` eliminated the blowup (`71` drops — 6.4x fewer than baseline and 122x fewer than `lifespan_L16`, all 96 flows finished, lowest P99 `314.2 us` and Max `337.5 us`).
+
+---
+
+### PHASE 6: Comprehensive Evaluation (One Stage at a Time, Separate `--out-dir` Each)
+All Phase 6 stages include **`oblivious` (OPS)** alongside `baseline` REPS as a second baseline, store results in dedicated folders under `results/eval_6*/` (never overwriting `policy_eval_smoke/`), and emit graph-ready sorted `summary.csv` tables.
+
+- **Stage 6A — Full `5 x 5` Lifespan x ACK Coalescing Grid + Oblivious Baseline (`artifact_scripts/gap_eval_lifespan_grid.py` -> `results/eval_6a_lifespan_grid/`):**
+  - 128-host 2-tier 400G fat tree, 8 MiB permutation (`perm_n128_s8388608.cm`, mirroring paper Figs. 12–13).
+  - 3 scenarios: `sym` (healthy), `asym` (`-failed 4 -down_ratio 0.25`), `fail5pct` (`5_percent_failed_cables.txt` + `-disable_trim`, cached placement shared across all runs).
+  - 5 ACK coalescing ratios `{1:1, 2:1, 4:1, 8:1, 16:1}` (`-sack_threshold 4000, 8000, 16000, 32000, 64000`) x (`oblivious` + REPS `L in {1, 2, 4, 8, 16}`) = **90 runs** (~30–60 s on 32-core CloudLab at `--jobs 16`).
+- **Stage 6B — Topologies, Traffic Patterns & Flow Sizes (`results/eval_6b_workloads/`):**
+  - Compare `oblivious`, `baseline`, `lifespan`, `freshness` (fixed RTT-derived TTL), and `combined` across:
+    - Traffic patterns: periodic permutation vs. Ring AllReduce (recurring `(src, dst)` pairs).
+    - Flow sizes: short (`512 KB`, high warm-up/staleness sensitivity), medium (`4 MB`), long (`8 MB`).
+    - Topologies: 2-tier 32-host & 128-host (`1os`) plus 3-tier (`fat_tree_64_1os_3t_400g`) / oversubscribed (`fat_tree_128_4os_2t_400g`).
+- **Stage 6C — Unaligned Fixed-TTL Robustness Matrix (`results/eval_6c_unaligned_ttl/`):**
+  - Single fixed RTT-derived TTL (`50 us`, `100 us` — never tuned to gap or failure timing) + standard `-exit_freeze`, across 3 seeds (`42, 43, 44`) and unaligned gap durations (`100 us, 500 us, 2000 us`), testing: benign gaps (no failure), persistent failure across gap, unaligned mid-gap failure, transient failure + recovery, and background traffic churn — with `oblivious` included.
+- **Stage 6D (Optional) — Round-Robin vs. Drain-to-Zero EV Reuse:**
+  - If Stage 6A confirms microburst Avg-FCT inflation even at moderate `L`, evaluate round-robin reuse across valid buffer entries vs. drain-to-zero.
+
