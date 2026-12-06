@@ -59,6 +59,9 @@ Added unified 4-mode evaluation & regression runner `artifact_scripts/gap_eval_p
 4. **Combined (`--suite combined`):** 32-host idle-gap bursts + ACK coalescing (`8:1, 16:1`) + mid-gap cable failure & asymmetry across all 4 modes.
 5. Prints a formatted summary table (`AvgFCT`, `P99FCT`, `MaxFCT`, `Drops`, `StaleEv`, `ReuseHit`, `RandEV`, `FrzExit`) and writes `summary.csv`.
 
-### PHASE 5: Verification (on CloudLab)
-1. Run a regression check confirming `baseline` mode (`L = 1`, `TTL = 0`) produces identical results to unmodified REPS on an existing benchmark.
-2. Run a quick smoke test across all 4 modes on the new workloads and summarize the observed differences.
+### PHASE 5: Verification (on CloudLab) — *Completed*
+1. **Regression check (`--suite regression`):** Passed (`REG_OK`) — both `default_no_flags` and `-reps_policy baseline` produced 100% bit-identical flow finish lines to unmodified `~/reps-baseline-bin/htsim_uec_orig` on `reg_sym16` and `reg_asym16`.
+2. **4-mode smoke test (`--smoke`, saved in `~/gap-aware-reps/results/policy_eval_smoke/summary.csv`):**
+   - `lifespan` (128-host asym, 1:1 vs 16:1): confirmed `freshness_T100` adds zero steady-state overhead (`StaleEv = 0`); at 16:1, `L=16` cuts P99/Max FCT (`635.4 -> 482.2 us` / `691.2 -> 502.6 us`) while trading off Avg FCT (`216.9 -> 299.8 us`) due to 16-packet drain-to-zero bursts.
+   - `freshness` (32-host, 500 us gap): evicted 488 stale EVs in `midfail` and 280–456 in `recover`; Option B cut Avg FCT in `recover` (`104.6 -> 100.4 us`); `combined` achieved lowest drops in `midfail` (`223`).
+   - `combined` (32-host, 500 us gap + 16:1 coalescing + mid-gap cable fail + asym): `lifespan_L16` alone amplified stale EVs catastrophically (`8,684` drops, `786.0 us` Max FCT, 2 flows unfinished); `combined_L16_T200` eliminated the blowup (`71` drops — 6.4x fewer than baseline and 122x fewer than `lifespan_L16`, all 96 flows finished, lowest P99 `314.2 us` and Max `337.5 us`).

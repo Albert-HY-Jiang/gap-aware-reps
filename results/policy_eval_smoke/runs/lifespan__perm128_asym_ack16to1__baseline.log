@@ -1,0 +1,1583 @@
+FatTree topology input file: /users/hongyi9/gap-aware-reps/htsim/sim/datacenter/topologies/reps/fat_tree_128_1os_2t_400g.topo
+traffic matrix input file: /users/hongyi9/gap-aware-reps/htsim/sim/datacenter/connection_matrices/perm_n128_s8388608.cm
+endtime(us) 90000
+random seed 42
+Setting receiver SACK bytes threshold to 64000 bytes 
+Load balancing algorithm set to  freezing
+no of paths 65535
+sender based CC enabled ONLY
+sender based algo mprdma
+Setting queuesize to 101 packets 
+cwnd 152
+[GAP-REPS] policy=baseline ev_lifespan=1 ev_ttl_us=0 ev_ttl_ps=0
+Parsed args
+Setting ECN for queues with size 419150, with parameters low 103750 high 315400 enable on tor downlink 1
+enable quick adapt gate
+Logging to logout.dat
+Linkspeed set to 400Gbps
+Loading connection matrix from  /users/hongyi9/gap-aware-reps/htsim/sim/datacenter/connection_matrices/perm_n128_s8388608.cm
+Nodes: 128 Connections: 128 Triggers: 0 Failures: 0
+Chosen filter for metric globalInfo: Filter: regex=.*, enabled=1, downsampling_ratio=1
+Topology load done
+Fat Tree topology (0) with 1us Src-ToR links, 1us ToR-Agg links, 0us ToR switch latency, 0us Agg switch latency for 4us diameter latency.
+no_of_tor_uplinks: 128
+No of nodes: 128
+No of pods: 1
+Hosts per pod: 128
+Hosts per pod: 128
+ToR switches per pod: 16
+Agg switches per pod: 8
+No of core switches: 0
+Tier 0 QueueSize Down 419150 bytes
+Tier 0 QueueSize Up 419150 bytes
+Tier 1 QueueSize Down 419150 bytes
+Tier 1 QueueSize Up 419150 bytes
+Chosen filter for metric queueEnq_LS0->DST0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->DST0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS0->DST1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->DST1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+queue_id 2 ecn_low 103750 ecn_high 315400
+Chosen filter for metric queueEnq_LS0->DST2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->DST2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS0->DST3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->DST3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS0->DST4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->DST4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS0->DST5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->DST5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS0->DST6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->DST6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS0->DST7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->DST7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS1->DST8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->DST8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS1->DST9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->DST9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS1->DST10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->DST10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS1->DST11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->DST11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS1->DST12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->DST12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS1->DST13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->DST13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS1->DST14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->DST14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS1->DST15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->DST15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS2->DST16(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->DST16(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS2->DST17(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->DST17(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS2->DST18(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->DST18(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS2->DST19(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->DST19(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS2->DST20(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->DST20(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS2->DST21(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->DST21(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS2->DST22(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->DST22(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS2->DST23(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->DST23(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS3->DST24(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->DST24(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS3->DST25(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->DST25(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS3->DST26(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->DST26(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS3->DST27(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->DST27(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS3->DST28(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->DST28(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS3->DST29(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->DST29(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS3->DST30(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->DST30(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS3->DST31(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->DST31(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS4->DST32(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->DST32(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS4->DST33(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->DST33(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS4->DST34(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->DST34(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS4->DST35(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->DST35(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS4->DST36(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->DST36(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS4->DST37(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->DST37(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS4->DST38(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->DST38(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS4->DST39(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->DST39(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS5->DST40(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->DST40(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS5->DST41(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->DST41(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS5->DST42(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->DST42(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS5->DST43(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->DST43(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS5->DST44(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->DST44(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS5->DST45(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->DST45(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS5->DST46(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->DST46(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS5->DST47(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->DST47(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS6->DST48(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->DST48(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS6->DST49(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->DST49(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS6->DST50(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->DST50(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS6->DST51(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->DST51(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS6->DST52(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->DST52(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS6->DST53(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->DST53(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS6->DST54(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->DST54(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS6->DST55(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->DST55(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS7->DST56(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->DST56(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS7->DST57(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->DST57(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS7->DST58(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->DST58(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS7->DST59(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->DST59(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS7->DST60(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->DST60(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS7->DST61(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->DST61(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS7->DST62(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->DST62(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS7->DST63(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->DST63(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS8->DST64(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->DST64(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS8->DST65(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->DST65(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS8->DST66(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->DST66(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS8->DST67(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->DST67(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS8->DST68(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->DST68(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS8->DST69(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->DST69(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS8->DST70(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->DST70(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS8->DST71(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->DST71(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS9->DST72(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->DST72(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS9->DST73(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->DST73(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS9->DST74(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->DST74(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS9->DST75(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->DST75(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS9->DST76(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->DST76(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS9->DST77(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->DST77(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS9->DST78(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->DST78(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS9->DST79(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->DST79(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS10->DST80(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->DST80(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS10->DST81(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->DST81(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS10->DST82(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->DST82(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS10->DST83(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->DST83(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS10->DST84(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->DST84(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS10->DST85(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->DST85(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS10->DST86(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->DST86(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS10->DST87(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->DST87(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS11->DST88(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->DST88(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS11->DST89(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->DST89(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS11->DST90(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->DST90(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS11->DST91(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->DST91(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS11->DST92(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->DST92(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS11->DST93(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->DST93(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS11->DST94(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->DST94(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS11->DST95(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->DST95(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS12->DST96(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->DST96(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS12->DST97(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->DST97(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS12->DST98(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->DST98(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS12->DST99(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->DST99(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS12->DST100(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->DST100(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS12->DST101(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->DST101(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS12->DST102(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->DST102(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS12->DST103(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->DST103(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS13->DST104(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->DST104(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS13->DST105(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->DST105(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS13->DST106(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->DST106(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS13->DST107(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->DST107(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS13->DST108(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->DST108(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS13->DST109(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->DST109(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS13->DST110(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->DST110(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS13->DST111(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->DST111(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS14->DST112(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->DST112(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS14->DST113(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->DST113(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS14->DST114(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->DST114(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS14->DST115(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->DST115(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS14->DST116(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->DST116(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS14->DST117(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->DST117(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS14->DST118(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->DST118(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS14->DST119(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->DST119(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS15->DST120(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->DST120(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS15->DST121(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->DST121(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS15->DST122(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->DST122(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS15->DST123(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->DST123(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS15->DST124(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->DST124(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS15->DST125(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->DST125(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS15->DST126(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->DST126(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_LS15->DST127(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->DST127(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueEnq_US0->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Failure: LS0->US0(0) linkspeed set to 100
+Chosen filter for metric queueEnq_LS0->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 0 0 0: Pipe-LS0->US0(0)
+Chosen filter for metric queueEnq_US1->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Failure: LS0->US1(0) linkspeed set to 100
+Chosen filter for metric queueEnq_LS0->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 0 1 0: Pipe-LS0->US1(0)
+Chosen filter for metric queueEnq_US2->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Failure: LS0->US2(0) linkspeed set to 100
+Chosen filter for metric queueEnq_LS0->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 0 2 0: Pipe-LS0->US2(0)
+Chosen filter for metric queueEnq_US3->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Failure: LS0->US3(0) linkspeed set to 100
+Chosen filter for metric queueEnq_LS0->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 0 3 0: Pipe-LS0->US3(0)
+Chosen filter for metric queueEnq_US4->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 0 to 4
+Chosen filter for metric queueEnq_LS0->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 0 4 0: Pipe-LS0->US4(0)
+Chosen filter for metric queueEnq_US5->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 0 to 5
+Chosen filter for metric queueEnq_LS0->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 0 5 0: Pipe-LS0->US5(0)
+Chosen filter for metric queueEnq_US6->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 0 to 6
+Chosen filter for metric queueEnq_LS0->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 0 6 0: Pipe-LS0->US6(0)
+Chosen filter for metric queueEnq_US7->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 0 to 7
+Chosen filter for metric queueEnq_LS0->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS0->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 0 7 0: Pipe-LS0->US7(0)
+Chosen filter for metric queueEnq_US0->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 1 to 0
+Chosen filter for metric queueEnq_LS1->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 1 0 0: Pipe-LS1->US0(0)
+Chosen filter for metric queueEnq_US1->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 1 to 1
+Chosen filter for metric queueEnq_LS1->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 1 1 0: Pipe-LS1->US1(0)
+Chosen filter for metric queueEnq_US2->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 1 to 2
+Chosen filter for metric queueEnq_LS1->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 1 2 0: Pipe-LS1->US2(0)
+Chosen filter for metric queueEnq_US3->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 1 to 3
+Chosen filter for metric queueEnq_LS1->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 1 3 0: Pipe-LS1->US3(0)
+Chosen filter for metric queueEnq_US4->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 1 to 4
+Chosen filter for metric queueEnq_LS1->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 1 4 0: Pipe-LS1->US4(0)
+Chosen filter for metric queueEnq_US5->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 1 to 5
+Chosen filter for metric queueEnq_LS1->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 1 5 0: Pipe-LS1->US5(0)
+Chosen filter for metric queueEnq_US6->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 1 to 6
+Chosen filter for metric queueEnq_LS1->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 1 6 0: Pipe-LS1->US6(0)
+Chosen filter for metric queueEnq_US7->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 1 to 7
+Chosen filter for metric queueEnq_LS1->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS1->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 1 7 0: Pipe-LS1->US7(0)
+Chosen filter for metric queueEnq_US0->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 2 to 0
+Chosen filter for metric queueEnq_LS2->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 2 0 0: Pipe-LS2->US0(0)
+Chosen filter for metric queueEnq_US1->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 2 to 1
+Chosen filter for metric queueEnq_LS2->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 2 1 0: Pipe-LS2->US1(0)
+Chosen filter for metric queueEnq_US2->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 2 to 2
+Chosen filter for metric queueEnq_LS2->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 2 2 0: Pipe-LS2->US2(0)
+Chosen filter for metric queueEnq_US3->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 2 to 3
+Chosen filter for metric queueEnq_LS2->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 2 3 0: Pipe-LS2->US3(0)
+Chosen filter for metric queueEnq_US4->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 2 to 4
+Chosen filter for metric queueEnq_LS2->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 2 4 0: Pipe-LS2->US4(0)
+Chosen filter for metric queueEnq_US5->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 2 to 5
+Chosen filter for metric queueEnq_LS2->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 2 5 0: Pipe-LS2->US5(0)
+Chosen filter for metric queueEnq_US6->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 2 to 6
+Chosen filter for metric queueEnq_LS2->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 2 6 0: Pipe-LS2->US6(0)
+Chosen filter for metric queueEnq_US7->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 2 to 7
+Chosen filter for metric queueEnq_LS2->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS2->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 2 7 0: Pipe-LS2->US7(0)
+Chosen filter for metric queueEnq_US0->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 3 to 0
+Chosen filter for metric queueEnq_LS3->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 3 0 0: Pipe-LS3->US0(0)
+Chosen filter for metric queueEnq_US1->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 3 to 1
+Chosen filter for metric queueEnq_LS3->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 3 1 0: Pipe-LS3->US1(0)
+Chosen filter for metric queueEnq_US2->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 3 to 2
+Chosen filter for metric queueEnq_LS3->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 3 2 0: Pipe-LS3->US2(0)
+Chosen filter for metric queueEnq_US3->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 3 to 3
+Chosen filter for metric queueEnq_LS3->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 3 3 0: Pipe-LS3->US3(0)
+Chosen filter for metric queueEnq_US4->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 3 to 4
+Chosen filter for metric queueEnq_LS3->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 3 4 0: Pipe-LS3->US4(0)
+Chosen filter for metric queueEnq_US5->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 3 to 5
+Chosen filter for metric queueEnq_LS3->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 3 5 0: Pipe-LS3->US5(0)
+Chosen filter for metric queueEnq_US6->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 3 to 6
+Chosen filter for metric queueEnq_LS3->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 3 6 0: Pipe-LS3->US6(0)
+Chosen filter for metric queueEnq_US7->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 3 to 7
+Chosen filter for metric queueEnq_LS3->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS3->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 3 7 0: Pipe-LS3->US7(0)
+Chosen filter for metric queueEnq_US0->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 4 to 0
+Chosen filter for metric queueEnq_LS4->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 4 0 0: Pipe-LS4->US0(0)
+Chosen filter for metric queueEnq_US1->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 4 to 1
+Chosen filter for metric queueEnq_LS4->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 4 1 0: Pipe-LS4->US1(0)
+Chosen filter for metric queueEnq_US2->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 4 to 2
+Chosen filter for metric queueEnq_LS4->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 4 2 0: Pipe-LS4->US2(0)
+Chosen filter for metric queueEnq_US3->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 4 to 3
+Chosen filter for metric queueEnq_LS4->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 4 3 0: Pipe-LS4->US3(0)
+Chosen filter for metric queueEnq_US4->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 4 to 4
+Chosen filter for metric queueEnq_LS4->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 4 4 0: Pipe-LS4->US4(0)
+Chosen filter for metric queueEnq_US5->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 4 to 5
+Chosen filter for metric queueEnq_LS4->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 4 5 0: Pipe-LS4->US5(0)
+Chosen filter for metric queueEnq_US6->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 4 to 6
+Chosen filter for metric queueEnq_LS4->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 4 6 0: Pipe-LS4->US6(0)
+Chosen filter for metric queueEnq_US7->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 4 to 7
+Chosen filter for metric queueEnq_LS4->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS4->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 4 7 0: Pipe-LS4->US7(0)
+Chosen filter for metric queueEnq_US0->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 5 to 0
+Chosen filter for metric queueEnq_LS5->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 5 0 0: Pipe-LS5->US0(0)
+Chosen filter for metric queueEnq_US1->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 5 to 1
+Chosen filter for metric queueEnq_LS5->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 5 1 0: Pipe-LS5->US1(0)
+Chosen filter for metric queueEnq_US2->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 5 to 2
+Chosen filter for metric queueEnq_LS5->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 5 2 0: Pipe-LS5->US2(0)
+Chosen filter for metric queueEnq_US3->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 5 to 3
+Chosen filter for metric queueEnq_LS5->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 5 3 0: Pipe-LS5->US3(0)
+Chosen filter for metric queueEnq_US4->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 5 to 4
+Chosen filter for metric queueEnq_LS5->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 5 4 0: Pipe-LS5->US4(0)
+Chosen filter for metric queueEnq_US5->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 5 to 5
+Chosen filter for metric queueEnq_LS5->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 5 5 0: Pipe-LS5->US5(0)
+Chosen filter for metric queueEnq_US6->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 5 to 6
+Chosen filter for metric queueEnq_LS5->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 5 6 0: Pipe-LS5->US6(0)
+Chosen filter for metric queueEnq_US7->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 5 to 7
+Chosen filter for metric queueEnq_LS5->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS5->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 5 7 0: Pipe-LS5->US7(0)
+Chosen filter for metric queueEnq_US0->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 6 to 0
+Chosen filter for metric queueEnq_LS6->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 6 0 0: Pipe-LS6->US0(0)
+Chosen filter for metric queueEnq_US1->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 6 to 1
+Chosen filter for metric queueEnq_LS6->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 6 1 0: Pipe-LS6->US1(0)
+Chosen filter for metric queueEnq_US2->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 6 to 2
+Chosen filter for metric queueEnq_LS6->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 6 2 0: Pipe-LS6->US2(0)
+Chosen filter for metric queueEnq_US3->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 6 to 3
+Chosen filter for metric queueEnq_LS6->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 6 3 0: Pipe-LS6->US3(0)
+Chosen filter for metric queueEnq_US4->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 6 to 4
+Chosen filter for metric queueEnq_LS6->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 6 4 0: Pipe-LS6->US4(0)
+Chosen filter for metric queueEnq_US5->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 6 to 5
+Chosen filter for metric queueEnq_LS6->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 6 5 0: Pipe-LS6->US5(0)
+Chosen filter for metric queueEnq_US6->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 6 to 6
+Chosen filter for metric queueEnq_LS6->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 6 6 0: Pipe-LS6->US6(0)
+Chosen filter for metric queueEnq_US7->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 6 to 7
+Chosen filter for metric queueEnq_LS6->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS6->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 6 7 0: Pipe-LS6->US7(0)
+Chosen filter for metric queueEnq_US0->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 7 to 0
+Chosen filter for metric queueEnq_LS7->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 7 0 0: Pipe-LS7->US0(0)
+Chosen filter for metric queueEnq_US1->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 7 to 1
+Chosen filter for metric queueEnq_LS7->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 7 1 0: Pipe-LS7->US1(0)
+Chosen filter for metric queueEnq_US2->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 7 to 2
+Chosen filter for metric queueEnq_LS7->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 7 2 0: Pipe-LS7->US2(0)
+Chosen filter for metric queueEnq_US3->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 7 to 3
+Chosen filter for metric queueEnq_LS7->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 7 3 0: Pipe-LS7->US3(0)
+Chosen filter for metric queueEnq_US4->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 7 to 4
+Chosen filter for metric queueEnq_LS7->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 7 4 0: Pipe-LS7->US4(0)
+Chosen filter for metric queueEnq_US5->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 7 to 5
+Chosen filter for metric queueEnq_LS7->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 7 5 0: Pipe-LS7->US5(0)
+Chosen filter for metric queueEnq_US6->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 7 to 6
+Chosen filter for metric queueEnq_LS7->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 7 6 0: Pipe-LS7->US6(0)
+Chosen filter for metric queueEnq_US7->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 7 to 7
+Chosen filter for metric queueEnq_LS7->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS7->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 7 7 0: Pipe-LS7->US7(0)
+Chosen filter for metric queueEnq_US0->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 8 to 0
+Chosen filter for metric queueEnq_LS8->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 8 0 0: Pipe-LS8->US0(0)
+Chosen filter for metric queueEnq_US1->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 8 to 1
+Chosen filter for metric queueEnq_LS8->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 8 1 0: Pipe-LS8->US1(0)
+Chosen filter for metric queueEnq_US2->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 8 to 2
+Chosen filter for metric queueEnq_LS8->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 8 2 0: Pipe-LS8->US2(0)
+Chosen filter for metric queueEnq_US3->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 8 to 3
+Chosen filter for metric queueEnq_LS8->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 8 3 0: Pipe-LS8->US3(0)
+Chosen filter for metric queueEnq_US4->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 8 to 4
+Chosen filter for metric queueEnq_LS8->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 8 4 0: Pipe-LS8->US4(0)
+Chosen filter for metric queueEnq_US5->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 8 to 5
+Chosen filter for metric queueEnq_LS8->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 8 5 0: Pipe-LS8->US5(0)
+Chosen filter for metric queueEnq_US6->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 8 to 6
+Chosen filter for metric queueEnq_LS8->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 8 6 0: Pipe-LS8->US6(0)
+Chosen filter for metric queueEnq_US7->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_8(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 8 to 7
+Chosen filter for metric queueEnq_LS8->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS8->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 8 7 0: Pipe-LS8->US7(0)
+Chosen filter for metric queueEnq_US0->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 9 to 0
+Chosen filter for metric queueEnq_LS9->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 9 0 0: Pipe-LS9->US0(0)
+Chosen filter for metric queueEnq_US1->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 9 to 1
+Chosen filter for metric queueEnq_LS9->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 9 1 0: Pipe-LS9->US1(0)
+Chosen filter for metric queueEnq_US2->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 9 to 2
+Chosen filter for metric queueEnq_LS9->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 9 2 0: Pipe-LS9->US2(0)
+Chosen filter for metric queueEnq_US3->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 9 to 3
+Chosen filter for metric queueEnq_LS9->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 9 3 0: Pipe-LS9->US3(0)
+Chosen filter for metric queueEnq_US4->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 9 to 4
+Chosen filter for metric queueEnq_LS9->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 9 4 0: Pipe-LS9->US4(0)
+Chosen filter for metric queueEnq_US5->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 9 to 5
+Chosen filter for metric queueEnq_LS9->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 9 5 0: Pipe-LS9->US5(0)
+Chosen filter for metric queueEnq_US6->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 9 to 6
+Chosen filter for metric queueEnq_LS9->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 9 6 0: Pipe-LS9->US6(0)
+Chosen filter for metric queueEnq_US7->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_9(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 9 to 7
+Chosen filter for metric queueEnq_LS9->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS9->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 9 7 0: Pipe-LS9->US7(0)
+Chosen filter for metric queueEnq_US0->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 10 to 0
+Chosen filter for metric queueEnq_LS10->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 10 0 0: Pipe-LS10->US0(0)
+Chosen filter for metric queueEnq_US1->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 10 to 1
+Chosen filter for metric queueEnq_LS10->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 10 1 0: Pipe-LS10->US1(0)
+Chosen filter for metric queueEnq_US2->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 10 to 2
+Chosen filter for metric queueEnq_LS10->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 10 2 0: Pipe-LS10->US2(0)
+Chosen filter for metric queueEnq_US3->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 10 to 3
+Chosen filter for metric queueEnq_LS10->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 10 3 0: Pipe-LS10->US3(0)
+Chosen filter for metric queueEnq_US4->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 10 to 4
+Chosen filter for metric queueEnq_LS10->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 10 4 0: Pipe-LS10->US4(0)
+Chosen filter for metric queueEnq_US5->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 10 to 5
+Chosen filter for metric queueEnq_LS10->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 10 5 0: Pipe-LS10->US5(0)
+Chosen filter for metric queueEnq_US6->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 10 to 6
+Chosen filter for metric queueEnq_LS10->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 10 6 0: Pipe-LS10->US6(0)
+Chosen filter for metric queueEnq_US7->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_10(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 10 to 7
+Chosen filter for metric queueEnq_LS10->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS10->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 10 7 0: Pipe-LS10->US7(0)
+Chosen filter for metric queueEnq_US0->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 11 to 0
+Chosen filter for metric queueEnq_LS11->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 11 0 0: Pipe-LS11->US0(0)
+Chosen filter for metric queueEnq_US1->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 11 to 1
+Chosen filter for metric queueEnq_LS11->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 11 1 0: Pipe-LS11->US1(0)
+Chosen filter for metric queueEnq_US2->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 11 to 2
+Chosen filter for metric queueEnq_LS11->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 11 2 0: Pipe-LS11->US2(0)
+Chosen filter for metric queueEnq_US3->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 11 to 3
+Chosen filter for metric queueEnq_LS11->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 11 3 0: Pipe-LS11->US3(0)
+Chosen filter for metric queueEnq_US4->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 11 to 4
+Chosen filter for metric queueEnq_LS11->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 11 4 0: Pipe-LS11->US4(0)
+Chosen filter for metric queueEnq_US5->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 11 to 5
+Chosen filter for metric queueEnq_LS11->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 11 5 0: Pipe-LS11->US5(0)
+Chosen filter for metric queueEnq_US6->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 11 to 6
+Chosen filter for metric queueEnq_LS11->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 11 6 0: Pipe-LS11->US6(0)
+Chosen filter for metric queueEnq_US7->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_11(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 11 to 7
+Chosen filter for metric queueEnq_LS11->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS11->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 11 7 0: Pipe-LS11->US7(0)
+Chosen filter for metric queueEnq_US0->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 12 to 0
+Chosen filter for metric queueEnq_LS12->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 12 0 0: Pipe-LS12->US0(0)
+Chosen filter for metric queueEnq_US1->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 12 to 1
+Chosen filter for metric queueEnq_LS12->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 12 1 0: Pipe-LS12->US1(0)
+Chosen filter for metric queueEnq_US2->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 12 to 2
+Chosen filter for metric queueEnq_LS12->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 12 2 0: Pipe-LS12->US2(0)
+Chosen filter for metric queueEnq_US3->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 12 to 3
+Chosen filter for metric queueEnq_LS12->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 12 3 0: Pipe-LS12->US3(0)
+Chosen filter for metric queueEnq_US4->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 12 to 4
+Chosen filter for metric queueEnq_LS12->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 12 4 0: Pipe-LS12->US4(0)
+Chosen filter for metric queueEnq_US5->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 12 to 5
+Chosen filter for metric queueEnq_LS12->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 12 5 0: Pipe-LS12->US5(0)
+Chosen filter for metric queueEnq_US6->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 12 to 6
+Chosen filter for metric queueEnq_LS12->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 12 6 0: Pipe-LS12->US6(0)
+Chosen filter for metric queueEnq_US7->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_12(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 12 to 7
+Chosen filter for metric queueEnq_LS12->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS12->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 12 7 0: Pipe-LS12->US7(0)
+Chosen filter for metric queueEnq_US0->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 13 to 0
+Chosen filter for metric queueEnq_LS13->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 13 0 0: Pipe-LS13->US0(0)
+Chosen filter for metric queueEnq_US1->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 13 to 1
+Chosen filter for metric queueEnq_LS13->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 13 1 0: Pipe-LS13->US1(0)
+Chosen filter for metric queueEnq_US2->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 13 to 2
+Chosen filter for metric queueEnq_LS13->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 13 2 0: Pipe-LS13->US2(0)
+Chosen filter for metric queueEnq_US3->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 13 to 3
+Chosen filter for metric queueEnq_LS13->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 13 3 0: Pipe-LS13->US3(0)
+Chosen filter for metric queueEnq_US4->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 13 to 4
+Chosen filter for metric queueEnq_LS13->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 13 4 0: Pipe-LS13->US4(0)
+Chosen filter for metric queueEnq_US5->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 13 to 5
+Chosen filter for metric queueEnq_LS13->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 13 5 0: Pipe-LS13->US5(0)
+Chosen filter for metric queueEnq_US6->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 13 to 6
+Chosen filter for metric queueEnq_LS13->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 13 6 0: Pipe-LS13->US6(0)
+Chosen filter for metric queueEnq_US7->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_13(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 13 to 7
+Chosen filter for metric queueEnq_LS13->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS13->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 13 7 0: Pipe-LS13->US7(0)
+Chosen filter for metric queueEnq_US0->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 14 to 0
+Chosen filter for metric queueEnq_LS14->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 14 0 0: Pipe-LS14->US0(0)
+Chosen filter for metric queueEnq_US1->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 14 to 1
+Chosen filter for metric queueEnq_LS14->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 14 1 0: Pipe-LS14->US1(0)
+Chosen filter for metric queueEnq_US2->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 14 to 2
+Chosen filter for metric queueEnq_LS14->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 14 2 0: Pipe-LS14->US2(0)
+Chosen filter for metric queueEnq_US3->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 14 to 3
+Chosen filter for metric queueEnq_LS14->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 14 3 0: Pipe-LS14->US3(0)
+Chosen filter for metric queueEnq_US4->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 14 to 4
+Chosen filter for metric queueEnq_LS14->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 14 4 0: Pipe-LS14->US4(0)
+Chosen filter for metric queueEnq_US5->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 14 to 5
+Chosen filter for metric queueEnq_LS14->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 14 5 0: Pipe-LS14->US5(0)
+Chosen filter for metric queueEnq_US6->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 14 to 6
+Chosen filter for metric queueEnq_LS14->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 14 6 0: Pipe-LS14->US6(0)
+Chosen filter for metric queueEnq_US7->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_14(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 14 to 7
+Chosen filter for metric queueEnq_LS14->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS14->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 14 7 0: Pipe-LS14->US7(0)
+Chosen filter for metric queueEnq_US0->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US0->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 15 to 0
+Chosen filter for metric queueEnq_LS15->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->US0(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 15 0 0: Pipe-LS15->US0(0)
+Chosen filter for metric queueEnq_US1->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US1->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 15 to 1
+Chosen filter for metric queueEnq_LS15->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->US1(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 15 1 0: Pipe-LS15->US1(0)
+Chosen filter for metric queueEnq_US2->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US2->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 15 to 2
+Chosen filter for metric queueEnq_LS15->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->US2(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 15 2 0: Pipe-LS15->US2(0)
+Chosen filter for metric queueEnq_US3->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US3->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 15 to 3
+Chosen filter for metric queueEnq_LS15->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->US3(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 15 3 0: Pipe-LS15->US3(0)
+Chosen filter for metric queueEnq_US4->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US4->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 15 to 4
+Chosen filter for metric queueEnq_LS15->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->US4(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 15 4 0: Pipe-LS15->US4(0)
+Chosen filter for metric queueEnq_US5->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US5->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 15 to 5
+Chosen filter for metric queueEnq_LS15->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->US5(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 15 5 0: Pipe-LS15->US5(0)
+Chosen filter for metric queueEnq_US6->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US6->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 15 to 6
+Chosen filter for metric queueEnq_LS15->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->US6(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 15 6 0: Pipe-LS15->US6(0)
+Chosen filter for metric queueEnq_US7->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_US7->LS_15(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Allocating ToR 15 to 7
+Chosen filter for metric queueEnq_LS15->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Chosen filter for metric queueDeq_LS15->US7(0): Filter: regex=.*, enabled=1, downsampling_ratio=1
+Creating New Pipe 15 7 0: Pipe-LS15->US7(0)
+cable and switch failure lists 0 0...
+Creating2 New Pipe: Pipe-LS0->US0(0)
+Reaching 1
+Reaching 2 0 0
+FatTree constructor done, 128 nodes created
+network_max_unloaded_rtt 8.33712
+Setting queuesize to 419150
+Setting min RTO to 41.8691
+Initializing static NSCC parameters: _reference_network_linkspeed=100000000000 _reference_network_rtt=12000000 _reference_network_bdp=150000 _target_Qdelay=6000000 _network_linkspeed=400000000000 _network_rtt=8337120 _network_bdp=416856 _qa_threshold=2.4e+07 _scaling_factor_a=2.77904 _scaling_factor_b=0.5 _alpha=0.00379432 _fi=13.8952 _eta=1707.44 _qa_scaling=1 _gamma=0.8 _pi=13895 _fi_scale=0.69476 _delay_alpha=0.0125 _adjust_period_threshold=12000000 _adjust_bytes_threshold=8000
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000001 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000003 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000005 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000007 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000009 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000011 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000013 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000015 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000017 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000019 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000021 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000023 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000025 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000027 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000029 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000031 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000033 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000035 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000037 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000039 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000041 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000043 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000045 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000047 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000049 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000051 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000053 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000055 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000057 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000059 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000061 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000063 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000065 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000067 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000069 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000071 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000073 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 4.33712
+Initialize per-instance NSCC parameters: flowid 1000000075 _base_rtt=4337120 _base_bdp=216856 _bdp=216856 _maxwnd=325284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000077 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000079 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000081 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000083 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000085 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000087 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000089 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000091 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000093 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000095 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000097 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000099 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000101 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000103 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000105 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000107 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000109 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000111 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000113 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000115 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000117 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000119 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000121 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000123 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000125 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000127 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000129 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000131 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000133 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000135 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000137 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000139 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000141 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000143 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000145 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000147 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000149 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000151 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000153 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000155 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000157 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000159 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000161 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000163 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000165 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 4.33712
+Initialize per-instance NSCC parameters: flowid 1000000167 _base_rtt=4337120 _base_bdp=216856 _bdp=216856 _maxwnd=325284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000169 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000171 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 4.33712
+Initialize per-instance NSCC parameters: flowid 1000000173 _base_rtt=4337120 _base_bdp=216856 _bdp=216856 _maxwnd=325284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000175 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000177 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000179 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000181 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000183 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000185 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000187 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 4.33712
+Initialize per-instance NSCC parameters: flowid 1000000189 _base_rtt=4337120 _base_bdp=216856 _bdp=216856 _maxwnd=325284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000191 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000193 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000195 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000197 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000199 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000201 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000203 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000205 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000207 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000209 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000211 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000213 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000215 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000217 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 4.33712
+Initialize per-instance NSCC parameters: flowid 1000000219 _base_rtt=4337120 _base_bdp=216856 _bdp=216856 _maxwnd=325284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000221 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000223 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000225 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 4.33712
+Initialize per-instance NSCC parameters: flowid 1000000227 _base_rtt=4337120 _base_bdp=216856 _bdp=216856 _maxwnd=325284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000229 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000231 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000233 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000235 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 4.33712
+Initialize per-instance NSCC parameters: flowid 1000000237 _base_rtt=4337120 _base_bdp=216856 _bdp=216856 _maxwnd=325284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000239 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000241 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000243 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000245 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000247 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000249 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000251 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000253 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+base_rtt_bw_two_points 8.33712
+Initialize per-instance NSCC parameters: flowid 1000000255 _base_rtt=8337120 _base_bdp=416856 _bdp=416856 _maxwnd=625284 _cwnd=630800
+Starting simulation
+Flow Uec_9_44 flowId 1 uecSrc 0 starting at 0
+Flow Uec_92_99 flowId 2 uecSrc 1 starting at 0
+Flow Uec_102_75 flowId 3 uecSrc 2 starting at 0
+Flow Uec_76_124 flowId 4 uecSrc 3 starting at 0
+Flow Uec_49_122 flowId 5 uecSrc 4 starting at 0
+Flow Uec_16_53 flowId 6 uecSrc 5 starting at 0
+Flow Uec_62_9 flowId 7 uecSrc 6 starting at 0
+Flow Uec_103_71 flowId 8 uecSrc 7 starting at 0
+Flow Uec_104_24 flowId 9 uecSrc 8 starting at 0
+Flow Uec_82_114 flowId 10 uecSrc 9 starting at 0
+Flow Uec_47_3 flowId 11 uecSrc 10 starting at 0
+Flow Uec_21_51 flowId 12 uecSrc 11 starting at 0
+Flow Uec_30_15 flowId 13 uecSrc 12 starting at 0
+Flow Uec_118_90 flowId 14 uecSrc 13 starting at 0
+Flow Uec_32_40 flowId 15 uecSrc 14 starting at 0
+Flow Uec_50_86 flowId 16 uecSrc 15 starting at 0
+Flow Uec_63_93 flowId 17 uecSrc 16 starting at 0
+Flow Uec_123_21 flowId 18 uecSrc 17 starting at 0
+Flow Uec_96_104 flowId 19 uecSrc 18 starting at 0
+Flow Uec_18_106 flowId 20 uecSrc 19 starting at 0
+Flow Uec_74_26 flowId 21 uecSrc 20 starting at 0
+Flow Uec_2_57 flowId 22 uecSrc 21 starting at 0
+Flow Uec_66_61 flowId 23 uecSrc 22 starting at 0
+Flow Uec_80_29 flowId 24 uecSrc 23 starting at 0
+Flow Uec_36_17 flowId 25 uecSrc 24 starting at 0
+Flow Uec_85_18 flowId 26 uecSrc 25 starting at 0
+Flow Uec_7_72 flowId 27 uecSrc 26 starting at 0
+Flow Uec_1_45 flowId 28 uecSrc 27 starting at 0
+Flow Uec_87_74 flowId 29 uecSrc 28 starting at 0
+Flow Uec_79_109 flowId 30 uecSrc 29 starting at 0
+Flow Uec_26_105 flowId 31 uecSrc 30 starting at 0
+Flow Uec_101_83 flowId 32 uecSrc 31 starting at 0
+Flow Uec_60_66 flowId 33 uecSrc 32 starting at 0
+Flow Uec_73_95 flowId 34 uecSrc 33 starting at 0
+Flow Uec_95_28 flowId 35 uecSrc 34 starting at 0
+Flow Uec_59_23 flowId 36 uecSrc 35 starting at 0
+Flow Uec_39_78 flowId 37 uecSrc 36 starting at 0
+Flow Uec_72_79 flowId 38 uecSrc 37 starting at 0
+Flow Uec_34_12 flowId 39 uecSrc 38 starting at 0
+Flow Uec_51_102 flowId 40 uecSrc 39 starting at 0
+Flow Uec_61_84 flowId 41 uecSrc 40 starting at 0
+Flow Uec_38_27 flowId 42 uecSrc 41 starting at 0
+Flow Uec_111_98 flowId 43 uecSrc 42 starting at 0
+Flow Uec_41_88 flowId 44 uecSrc 43 starting at 0
+Flow Uec_84_16 flowId 45 uecSrc 44 starting at 0
+Flow Uec_78_10 flowId 46 uecSrc 45 starting at 0
+Flow Uec_56_127 flowId 47 uecSrc 46 starting at 0
+Flow Uec_42_125 flowId 48 uecSrc 47 starting at 0
+Flow Uec_100_42 flowId 49 uecSrc 48 starting at 0
+Flow Uec_22_50 flowId 50 uecSrc 49 starting at 0
+Flow Uec_52_112 flowId 51 uecSrc 50 starting at 0
+Flow Uec_70_111 flowId 52 uecSrc 51 starting at 0
+Flow Uec_23_97 flowId 53 uecSrc 52 starting at 0
+Flow Uec_97_121 flowId 54 uecSrc 53 starting at 0
+Flow Uec_40_4 flowId 55 uecSrc 54 starting at 0
+Flow Uec_106_52 flowId 56 uecSrc 55 starting at 0
+Flow Uec_121_31 flowId 57 uecSrc 56 starting at 0
+Flow Uec_67_73 flowId 58 uecSrc 57 starting at 0
+Flow Uec_6_108 flowId 59 uecSrc 58 starting at 0
+Flow Uec_55_5 flowId 60 uecSrc 59 starting at 0
+Flow Uec_14_60 flowId 61 uecSrc 60 starting at 0
+Flow Uec_90_36 flowId 62 uecSrc 61 starting at 0
+Flow Uec_65_56 flowId 63 uecSrc 62 starting at 0
+Flow Uec_98_126 flowId 64 uecSrc 63 starting at 0
+Flow Uec_107_7 flowId 65 uecSrc 64 starting at 0
+Flow Uec_117_30 flowId 66 uecSrc 65 starting at 0
+Flow Uec_8_39 flowId 67 uecSrc 66 starting at 0
+Flow Uec_24_46 flowId 68 uecSrc 67 starting at 0
+Flow Uec_46_94 flowId 69 uecSrc 68 starting at 0
+Flow Uec_37_2 flowId 70 uecSrc 69 starting at 0
+Flow Uec_10_62 flowId 71 uecSrc 70 starting at 0
+Flow Uec_81_41 flowId 72 uecSrc 71 starting at 0
+Flow Uec_15_89 flowId 73 uecSrc 72 starting at 0
+Flow Uec_68_107 flowId 74 uecSrc 73 starting at 0
+Flow Uec_58_69 flowId 75 uecSrc 74 starting at 0
+Flow Uec_5_91 flowId 76 uecSrc 75 starting at 0
+Flow Uec_33_47 flowId 77 uecSrc 76 starting at 0
+Flow Uec_105_119 flowId 78 uecSrc 77 starting at 0
+Flow Uec_44_25 flowId 79 uecSrc 78 starting at 0
+Flow Uec_45_77 flowId 80 uecSrc 79 starting at 0
+Flow Uec_12_85 flowId 81 uecSrc 80 starting at 0
+Flow Uec_48_81 flowId 82 uecSrc 81 starting at 0
+Flow Uec_109_38 flowId 83 uecSrc 82 starting at 0
+Flow Uec_119_118 flowId 84 uecSrc 83 starting at 0
+Flow Uec_88_13 flowId 85 uecSrc 84 starting at 0
+Flow Uec_108_100 flowId 86 uecSrc 85 starting at 0
+Flow Uec_19_22 flowId 87 uecSrc 86 starting at 0
+Flow Uec_93_64 flowId 88 uecSrc 87 starting at 0
+Flow Uec_43_33 flowId 89 uecSrc 88 starting at 0
+Flow Uec_112_0 flowId 90 uecSrc 89 starting at 0
+Flow Uec_99_58 flowId 91 uecSrc 90 starting at 0
+Flow Uec_20_117 flowId 92 uecSrc 91 starting at 0
+Flow Uec_0_55 flowId 93 uecSrc 92 starting at 0
+Flow Uec_124_37 flowId 94 uecSrc 93 starting at 0
+Flow Uec_113_116 flowId 95 uecSrc 94 starting at 0
+Flow Uec_57_43 flowId 96 uecSrc 95 starting at 0
+Flow Uec_122_82 flowId 97 uecSrc 96 starting at 0
+Flow Uec_53_34 flowId 98 uecSrc 97 starting at 0
+Flow Uec_115_123 flowId 99 uecSrc 98 starting at 0
+Flow Uec_89_68 flowId 100 uecSrc 99 starting at 0
+Flow Uec_83_103 flowId 101 uecSrc 100 starting at 0
+Flow Uec_91_120 flowId 102 uecSrc 101 starting at 0
+Flow Uec_25_92 flowId 103 uecSrc 102 starting at 0
+Flow Uec_71_115 flowId 104 uecSrc 103 starting at 0
+Flow Uec_110_1 flowId 105 uecSrc 104 starting at 0
+Flow Uec_77_70 flowId 106 uecSrc 105 starting at 0
+Flow Uec_64_32 flowId 107 uecSrc 106 starting at 0
+Flow Uec_29_67 flowId 108 uecSrc 107 starting at 0
+Flow Uec_27_59 flowId 109 uecSrc 108 starting at 0
+Flow Uec_116_113 flowId 110 uecSrc 109 starting at 0
+Flow Uec_126_48 flowId 111 uecSrc 110 starting at 0
+Flow Uec_4_49 flowId 112 uecSrc 111 starting at 0
+Flow Uec_54_8 flowId 113 uecSrc 112 starting at 0
+Flow Uec_75_76 flowId 114 uecSrc 113 starting at 0
+Flow Uec_11_54 flowId 115 uecSrc 114 starting at 0
+Flow Uec_69_87 flowId 116 uecSrc 115 starting at 0
+Flow Uec_114_101 flowId 117 uecSrc 116 starting at 0
+Flow Uec_120_20 flowId 118 uecSrc 117 starting at 0
+Flow Uec_86_80 flowId 119 uecSrc 118 starting at 0
+Flow Uec_13_19 flowId 120 uecSrc 119 starting at 0
+Flow Uec_125_14 flowId 121 uecSrc 120 starting at 0
+Flow Uec_17_110 flowId 122 uecSrc 121 starting at 0
+Flow Uec_127_6 flowId 123 uecSrc 122 starting at 0
+Flow Uec_31_96 flowId 124 uecSrc 123 starting at 0
+Flow Uec_35_11 flowId 125 uecSrc 124 starting at 0
+Flow Uec_94_63 flowId 126 uecSrc 125 starting at 0
+Flow Uec_3_65 flowId 127 uecSrc 126 starting at 0
+Flow Uec_28_35 flowId 128 uecSrc 127 starting at 0
+Flow Uec_113_116 flowId 95 uecSrc 94 finished at 174.649 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 312642 sim time 174.649 bg traffic 0
+Flow Uec_116_113 flowId 110 uecSrc 109 finished at 174.649 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 312642 sim time 174.649 bg traffic 0
+Flow Uec_119_118 flowId 84 uecSrc 83 finished at 174.693 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 314320 sim time 174.693 bg traffic 0
+Flow Uec_19_22 flowId 87 uecSrc 86 finished at 174.712 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 315618 sim time 174.712 bg traffic 0
+Flow Uec_86_80 flowId 119 uecSrc 118 finished at 174.764 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 312834 sim time 174.764 bg traffic 0
+Flow Uec_75_76 flowId 114 uecSrc 113 finished at 174.774 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 316827 sim time 174.774 bg traffic 0
+Flow Uec_72_79 flowId 38 uecSrc 37 finished at 175.21 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 312642 sim time 175.21 bg traffic 0
+Flow Uec_87_74 flowId 29 uecSrc 28 finished at 179.689 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 179.689 bg traffic 0
+Flow Uec_118_90 flowId 14 uecSrc 13 finished at 179.693 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 179.693 bg traffic 0
+Flow Uec_73_95 flowId 34 uecSrc 33 finished at 179.728 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 179.728 bg traffic 0
+Flow Uec_82_114 flowId 10 uecSrc 9 finished at 179.802 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 179.802 bg traffic 0
+Flow Uec_85_18 flowId 26 uecSrc 25 finished at 179.846 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 179.846 bg traffic 0
+Flow Uec_77_70 flowId 106 uecSrc 105 finished at 179.957 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 179.957 bg traffic 0
+Flow Uec_79_109 flowId 30 uecSrc 29 finished at 179.966 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 179.966 bg traffic 0
+Flow Uec_22_50 flowId 50 uecSrc 49 finished at 179.982 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 179.982 bg traffic 0
+Flow Uec_20_117 flowId 92 uecSrc 91 finished at 179.996 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 179.996 bg traffic 0
+Flow Uec_84_16 flowId 45 uecSrc 44 finished at 180.021 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 180.021 bg traffic 0
+Flow Uec_21_51 flowId 12 uecSrc 11 finished at 180.063 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 180.063 bg traffic 0
+Flow Uec_16_53 flowId 6 uecSrc 5 finished at 180.066 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 180.066 bg traffic 0
+Flow Uec_17_110 flowId 122 uecSrc 121 finished at 180.23 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 180.23 bg traffic 0
+Flow Uec_81_41 flowId 72 uecSrc 71 finished at 180.237 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 180.237 bg traffic 0
+Flow Uec_78_10 flowId 46 uecSrc 45 finished at 180.29 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 180.29 bg traffic 0
+Flow Uec_18_106 flowId 20 uecSrc 19 finished at 180.346 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 180.346 bg traffic 0
+Flow Uec_115_123 flowId 99 uecSrc 98 finished at 180.388 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 587236 sim time 180.388 bg traffic 0
+Flow Uec_117_30 flowId 66 uecSrc 65 finished at 180.445 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 612074 sim time 180.445 bg traffic 0
+Flow Uec_76_124 flowId 4 uecSrc 3 finished at 180.536 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 595085 sim time 180.536 bg traffic 0
+Flow Uec_80_29 flowId 24 uecSrc 23 finished at 180.863 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 573502 sim time 180.863 bg traffic 0
+Flow Uec_112_0 flowId 90 uecSrc 89 finished at 181.016 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 625284 sim time 181.016 bg traffic 0
+Flow Uec_32_40 flowId 15 uecSrc 14 finished at 181.029 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 559090 sim time 181.029 bg traffic 0
+Flow Uec_33_47 flowId 77 uecSrc 76 finished at 181.356 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 560836 sim time 181.356 bg traffic 0
+Flow Uec_48_81 flowId 82 uecSrc 81 finished at 181.614 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 590888 sim time 181.614 bg traffic 0
+Flow Uec_67_73 flowId 58 uecSrc 57 finished at 181.691 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 554714 sim time 181.691 bg traffic 0
+Flow Uec_13_19 flowId 120 uecSrc 119 finished at 181.988 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 540644 sim time 181.988 bg traffic 0
+Flow Uec_93_64 flowId 88 uecSrc 87 finished at 182.09 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 561797 sim time 182.09 bg traffic 0
+Flow Uec_74_26 flowId 21 uecSrc 20 finished at 182.243 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 524382 sim time 182.243 bg traffic 0
+Flow Uec_106_52 flowId 56 uecSrc 55 finished at 182.318 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 580493 sim time 182.318 bg traffic 0
+Flow Uec_90_36 flowId 62 uecSrc 61 finished at 182.56 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 591413 sim time 182.56 bg traffic 0
+Flow Uec_12_85 flowId 81 uecSrc 80 finished at 182.567 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 559251 sim time 182.567 bg traffic 0
+Flow Uec_94_63 flowId 126 uecSrc 125 finished at 182.668 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 563744 sim time 182.668 bg traffic 0
+Flow Uec_126_48 flowId 111 uecSrc 110 finished at 182.681 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 547597 sim time 182.681 bg traffic 0
+Flow Uec_122_82 flowId 97 uecSrc 96 finished at 183.057 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 492775 sim time 183.057 bg traffic 0
+Flow Uec_103_71 flowId 8 uecSrc 7 finished at 183.881 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 527371 sim time 183.881 bg traffic 0
+Flow Uec_35_11 flowId 125 uecSrc 124 finished at 183.894 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 552783 sim time 183.894 bg traffic 0
+Flow Uec_105_119 flowId 78 uecSrc 77 finished at 183.998 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 511180 sim time 183.998 bg traffic 0
+Flow Uec_50_86 flowId 16 uecSrc 15 finished at 184.113 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 543312 sim time 184.113 bg traffic 0
+Flow Uec_34_12 flowId 39 uecSrc 38 finished at 184.129 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 553723 sim time 184.129 bg traffic 0
+Flow Uec_52_112 flowId 51 uecSrc 50 finished at 184.15 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 533325 sim time 184.15 bg traffic 0
+Flow Uec_11_54 flowId 115 uecSrc 114 finished at 184.232 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 520398 sim time 184.232 bg traffic 0
+Flow Uec_125_14 flowId 121 uecSrc 120 finished at 184.852 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 556649 sim time 184.852 bg traffic 0
+Flow Uec_25_92 flowId 103 uecSrc 102 finished at 185.883 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 510935 sim time 185.883 bg traffic 0
+Flow Uec_114_101 flowId 117 uecSrc 116 finished at 185.975 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 492926 sim time 185.975 bg traffic 0
+Flow Uec_45_77 flowId 80 uecSrc 79 finished at 186.019 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 513769 sim time 186.019 bg traffic 0
+Flow Uec_55_5 flowId 60 uecSrc 59 finished at 186.117 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 548660 sim time 186.117 bg traffic 0
+Flow Uec_107_7 flowId 65 uecSrc 64 finished at 186.454 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 539052 sim time 186.454 bg traffic 0
+Flow Uec_53_34 flowId 98 uecSrc 97 finished at 186.471 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 542861 sim time 186.471 bg traffic 0
+Flow Uec_15_89 flowId 73 uecSrc 72 finished at 186.869 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 477685 sim time 186.869 bg traffic 0
+Flow Uec_71_115 flowId 104 uecSrc 103 finished at 187.051 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 518001 sim time 187.051 bg traffic 0
+Flow Uec_110_1 flowId 105 uecSrc 104 finished at 187.054 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 499995 sim time 187.054 bg traffic 0
+Flow Uec_109_38 flowId 83 uecSrc 82 finished at 187.064 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 505138 sim time 187.064 bg traffic 0
+Flow Uec_96_104 flowId 19 uecSrc 18 finished at 187.187 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 528080 sim time 187.187 bg traffic 0
+Flow Uec_61_84 flowId 41 uecSrc 40 finished at 187.348 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 516155 sim time 187.348 bg traffic 0
+Flow Uec_36_17 flowId 25 uecSrc 24 finished at 187.557 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 514329 sim time 187.557 bg traffic 0
+Flow Uec_102_75 flowId 3 uecSrc 2 finished at 187.796 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 517796 sim time 187.796 bg traffic 0
+Flow Uec_89_68 flowId 100 uecSrc 99 finished at 187.804 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 532358 sim time 187.804 bg traffic 0
+Flow Uec_124_37 flowId 94 uecSrc 93 finished at 187.849 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 505449 sim time 187.849 bg traffic 0
+Flow Uec_8_39 flowId 67 uecSrc 66 finished at 188.067 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 498131 sim time 188.067 bg traffic 0
+Flow Uec_41_88 flowId 44 uecSrc 43 finished at 188.596 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 521844 sim time 188.596 bg traffic 0
+Flow Uec_127_6 flowId 123 uecSrc 122 finished at 189.121 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 521044 sim time 189.121 bg traffic 0
+Flow Uec_68_107 flowId 74 uecSrc 73 finished at 189.235 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 526772 sim time 189.235 bg traffic 0
+Flow Uec_46_94 flowId 69 uecSrc 68 finished at 189.444 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 518548 sim time 189.444 bg traffic 0
+Flow Uec_54_8 flowId 113 uecSrc 112 finished at 189.675 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 511170 sim time 189.675 bg traffic 0
+Flow Uec_10_62 flowId 71 uecSrc 70 finished at 189.864 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 503838 sim time 189.864 bg traffic 0
+Flow Uec_99_58 flowId 91 uecSrc 90 finished at 190 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 499583 sim time 190 bg traffic 0
+Flow Uec_57_43 flowId 96 uecSrc 95 finished at 190.076 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 507048 sim time 190.076 bg traffic 0
+Flow Uec_14_60 flowId 61 uecSrc 60 finished at 190.128 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 496905 sim time 190.128 bg traffic 0
+Flow Uec_104_24 flowId 9 uecSrc 8 finished at 190.726 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 485883 sim time 190.726 bg traffic 0
+Flow Uec_121_31 flowId 57 uecSrc 56 finished at 191.087 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 458118 sim time 191.087 bg traffic 0
+Flow Uec_66_61 flowId 23 uecSrc 22 finished at 191.278 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 513937 sim time 191.278 bg traffic 0
+Flow Uec_23_97 flowId 53 uecSrc 52 finished at 191.363 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 467729 sim time 191.363 bg traffic 0
+Flow Uec_101_83 flowId 32 uecSrc 31 finished at 191.654 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 504257 sim time 191.654 bg traffic 0
+Flow Uec_65_56 flowId 63 uecSrc 62 finished at 191.898 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 511079 sim time 191.898 bg traffic 0
+Flow Uec_29_67 flowId 108 uecSrc 107 finished at 192.053 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 479810 sim time 192.053 bg traffic 0
+Flow Uec_27_59 flowId 109 uecSrc 108 finished at 192.194 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 475033 sim time 192.194 bg traffic 0
+Flow Uec_58_69 flowId 75 uecSrc 74 finished at 192.263 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 499888 sim time 192.263 bg traffic 0
+Flow Uec_95_28 flowId 35 uecSrc 34 finished at 192.994 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 489251 sim time 192.994 bg traffic 0
+Flow Uec_120_20 flowId 118 uecSrc 117 finished at 193.186 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 475921 sim time 193.186 bg traffic 0
+Flow Uec_26_105 flowId 31 uecSrc 30 finished at 193.338 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 483645 sim time 193.338 bg traffic 0
+Flow Uec_38_27 flowId 42 uecSrc 41 finished at 193.476 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 481416 sim time 193.476 bg traffic 0
+Flow Uec_43_33 flowId 89 uecSrc 88 finished at 193.746 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 509138 sim time 193.746 bg traffic 0
+Flow Uec_39_78 flowId 37 uecSrc 36 finished at 193.878 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 469217 sim time 193.878 bg traffic 0
+Flow Uec_64_32 flowId 107 uecSrc 106 finished at 194 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 498181 sim time 194 bg traffic 0
+Flow Uec_70_111 flowId 52 uecSrc 51 finished at 194.648 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 501582 sim time 194.648 bg traffic 0
+Flow Uec_30_15 flowId 13 uecSrc 12 finished at 195.193 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 481426 sim time 195.193 bg traffic 0
+Flow Uec_91_120 flowId 102 uecSrc 101 finished at 195.286 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 490385 sim time 195.286 bg traffic 0
+Flow Uec_83_103 flowId 101 uecSrc 100 finished at 195.772 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 450304 sim time 195.772 bg traffic 0
+Flow Uec_59_23 flowId 36 uecSrc 35 finished at 196.615 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 473473 sim time 196.615 bg traffic 0
+Flow Uec_37_2 flowId 70 uecSrc 69 finished at 197.754 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 496280 sim time 197.754 bg traffic 0
+Flow Uec_88_13 flowId 85 uecSrc 84 finished at 197.782 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 500438 sim time 197.782 bg traffic 0
+Flow Uec_28_35 flowId 128 uecSrc 127 finished at 197.907 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 481716 sim time 197.907 bg traffic 0
+Flow Uec_123_21 flowId 18 uecSrc 17 finished at 198.396 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 424745 sim time 198.396 bg traffic 0
+Flow Uec_60_66 flowId 33 uecSrc 32 finished at 199.187 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 473116 sim time 199.187 bg traffic 0
+Flow Uec_42_125 flowId 48 uecSrc 47 finished at 199.91 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 477477 sim time 199.91 bg traffic 0
+Flow Uec_47_3 flowId 11 uecSrc 10 finished at 200.349 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 458670 sim time 200.349 bg traffic 0
+Flow Uec_24_46 flowId 68 uecSrc 67 finished at 200.981 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 444951 sim time 200.981 bg traffic 0
+Flow Uec_69_87 flowId 116 uecSrc 115 finished at 201.495 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 472100 sim time 201.495 bg traffic 0
+Flow Uec_40_4 flowId 55 uecSrc 54 finished at 202.186 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 483958 sim time 202.186 bg traffic 0
+Flow Uec_49_122 flowId 5 uecSrc 4 finished at 202.374 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 455539 sim time 202.374 bg traffic 0
+Flow Uec_62_9 flowId 7 uecSrc 6 finished at 204.039 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 466135 sim time 204.039 bg traffic 0
+Flow Uec_9_44 flowId 1 uecSrc 0 finished at 204.46 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 424672 sim time 204.46 bg traffic 0
+Flow Uec_63_93 flowId 17 uecSrc 16 finished at 205.622 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 448820 sim time 205.622 bg traffic 0
+Flow Uec_98_126 flowId 64 uecSrc 63 finished at 208.434 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 447714 sim time 208.434 bg traffic 0
+Flow Uec_97_121 flowId 54 uecSrc 53 finished at 208.528 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 456565 sim time 208.528 bg traffic 0
+Flow Uec_100_42 flowId 49 uecSrc 48 finished at 208.821 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 445071 sim time 208.821 bg traffic 0
+Flow Uec_108_100 flowId 86 uecSrc 85 finished at 210.024 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 407271 sim time 210.024 bg traffic 0
+Flow Uec_51_102 flowId 40 uecSrc 39 finished at 211.878 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 420431 sim time 211.878 bg traffic 0
+Flow Uec_44_25 flowId 79 uecSrc 78 finished at 215.22 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 421533 sim time 215.22 bg traffic 0
+Flow Uec_92_99 flowId 2 uecSrc 1 finished at 218.401 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 410240 sim time 218.401 bg traffic 0
+Flow Uec_56_127 flowId 47 uecSrc 46 finished at 218.658 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 418635 sim time 218.658 bg traffic 0
+Flow Uec_31_96 flowId 124 uecSrc 123 finished at 220.272 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 390245 sim time 220.272 bg traffic 0
+Flow Uec_111_98 flowId 43 uecSrc 42 finished at 221.035 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 382678 sim time 221.035 bg traffic 0
+Flow Uec_1_45 flowId 28 uecSrc 27 finished at 584.15 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 112886 sim time 584.15 bg traffic 0
+Flow Uec_3_65 flowId 127 uecSrc 126 finished at 603.738 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 120525 sim time 603.738 bg traffic 0
+Flow Uec_2_57 flowId 22 uecSrc 21 finished at 616.479 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 120376 sim time 616.479 bg traffic 0
+Flow Uec_7_72 flowId 27 uecSrc 26 finished at 626.62 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 126317 sim time 626.62 bg traffic 0
+Flow Uec_0_55 flowId 93 uecSrc 92 finished at 632.467 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 123331 sim time 632.467 bg traffic 0
+Flow Uec_4_49 flowId 112 uecSrc 111 finished at 632.576 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 130142 sim time 632.576 bg traffic 0
+Flow Uec_5_91 flowId 76 uecSrc 75 finished at 636.508 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 135430 sim time 636.508 bg traffic 0
+Flow Uec_6_108 flowId 59 uecSrc 58 finished at 691.205 flowSize 8388608 total packets 2054 RTS 0 total bytes 8392644 in_flight now 0 cwnd 124844 sim time 691.205 bg traffic 0
+.Done
+New: 0 Rtx: 0 RTS: 0 Bounced: 0 ACKs: 0

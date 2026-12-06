@@ -1,0 +1,7 @@
+suite,case,mode,n_flows,unfinished,avg_fct_us,p99_fct_us,max_fct_us,drops,stale_evictions,reuse_hits,rand_evs,freeze_exits
+regression,reg_sym16,default_no_flags,8,0,350.65325000000007,350.715,350.715,0,0,31864,992,0
+regression,reg_sym16,baseline,8,0,350.65325000000007,350.715,350.715,0,0,31864,992,0
+regression,reg_sym16,orig_binary,8,0,350.65325000000007,350.715,350.715,0,0,0,0,0
+regression,reg_asym16,default_no_flags,8,0,371.96512500000006,378.53227,378.724,0,0,29848,3022,0
+regression,reg_asym16,baseline,8,0,371.96512500000006,378.53227,378.724,0,0,29848,3022,0
+regression,reg_asym16,orig_binary,8,0,371.96512500000006,378.53227,378.724,0,0,0,0,0
