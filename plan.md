@@ -69,19 +69,23 @@ Added unified 4-mode evaluation & regression runner `artifact_scripts/gap_eval_p
 ---
 
 ### PHASE 6: Comprehensive Evaluation (One Stage at a Time, Separate `--out-dir` Each)
-All Phase 6 stages include **`oblivious` (OPS)** alongside `baseline` REPS as a second baseline, store results in dedicated folders under `results/eval_6*/` (never overwriting `policy_eval_smoke/`), and emit graph-ready sorted `summary.csv` tables.
+All Phase 6 stages include **`oblivious` (OPS)** alongside `baseline` REPS as a second baseline, store results in dedicated folders under `results/eval_6*/` (never overwriting `policy_eval_smoke/`), and emit graph-ready sorted `summary.csv` and `per_flow_fcts.csv` tables.
 
-- **Stage 6A — Full `5 x 5` Lifespan x ACK Coalescing Grid + Oblivious Baseline (`artifact_scripts/gap_eval_lifespan_grid.py` -> `results/eval_6a_lifespan_grid/`):**
+- **Stage 6A (DONE, commit `bc46355`) — Full `5 x 5` Lifespan x ACK Coalescing Grid + Oblivious Baseline (`artifact_scripts/gap_eval_lifespan_grid.py` -> `results/eval_6a_lifespan_grid/`):**
   - 128-host 2-tier 400G fat tree, 8 MiB permutation (`perm_n128_s8388608.cm`, mirroring paper Figs. 12–13).
-  - 3 scenarios: `sym` (healthy), `asym` (`-failed 4 -down_ratio 0.25`), `fail5pct` (`5_percent_failed_cables.txt` + `-disable_trim`, cached placement shared across all runs).
-  - 5 ACK coalescing ratios `{1:1, 2:1, 4:1, 8:1, 16:1}` (`-sack_threshold 4000, 8000, 16000, 32000, 64000`) x (`oblivious` + REPS `L in {1, 2, 4, 8, 16}`) = **90 runs** (~30–60 s on 32-core CloudLab at `--jobs 16`).
-- **Stage 6B — Topologies, Traffic Patterns & Flow Sizes (`results/eval_6b_workloads/`):**
-  - Compare `oblivious`, `baseline`, `lifespan`, `freshness` (fixed RTT-derived TTL), and `combined` across:
-    - Traffic patterns: periodic permutation vs. Ring AllReduce (recurring `(src, dst)` pairs).
-    - Flow sizes: short (`512 KB`, high warm-up/staleness sensitivity), medium (`4 MB`), long (`8 MB`).
-    - Topologies: 2-tier 32-host & 128-host (`1os`) plus 3-tier (`fat_tree_64_1os_3t_400g`) / oversubscribed (`fat_tree_128_4os_2t_400g`).
-- **Stage 6C — Unaligned Fixed-TTL Robustness Matrix (`results/eval_6c_unaligned_ttl/`):**
-  - Single fixed RTT-derived TTL (`50 us`, `100 us` — never tuned to gap or failure timing) + standard `-exit_freeze`, across 3 seeds (`42, 43, 44`) and unaligned gap durations (`100 us, 500 us, 2000 us`), testing: benign gaps (no failure), persistent failure across gap, unaligned mid-gap failure, transient failure + recovery, and background traffic churn — with `oblivious` included.
+  - 3 scenarios: `sym`, `asym` (`-failed 4 -down_ratio 0.25`), `fail5pct` (`5_percent_failed_cables.txt` + `-disable_trim`).
+  - 5 ACK coalescing ratios `{1:1, 2:1, 4:1, 8:1, 16:1}` x (`oblivious` + REPS `L in {1, 2, 4, 8, 16}`) = **90 runs** (70.0 s).
+  - Result: Under drain-to-zero reuse, `L = 2..4` is the Pareto sweet spot (cuts `asym` P99 by 24–35% and `fail5pct` drops by 50–79% with minimal `sym` overhead); `L >= 8` spikes `sym` ECN marks up to 7.2x via consecutive back-to-back microbursts.
+- **Stage 6B — Full `5 x 5` Freshness (`TTL / base_rtt`) x Unaligned Idle Gap Grid + Oblivious Baseline (`artifact_scripts/gap_eval_ttl_grid.py` -> `results/eval_6b_ttl_grid/`):**
+  - 32-host 2-tier 400G fat tree (`base_rtt = 8.33 us`), 2-round `2 MiB` bursts, `4:1` ACK coalescing (`-sack_threshold 16000`).
+  - 5 RTT-scaled TTL multipliers (`1x, 1.6x, 2x, 5x, 25x base_rtt` = `8.3, 13.3, 16.7, 41.7, 208.3 us`) + `TTL=inf` (baseline) + `oblivious` (OPS).
+  - 5 unaligned idle gaps sitting strictly *between* TTLs (`0, 12, 25, 100, 400 us`), with mid-gap failure/recovery timed at the midpoint of each idle window.
+  - 4 panels: `benign_asym` (`L=1`, isolates lower-bound false-eviction cliff), `midgap_fail_L1` (`L=1`, pure freshness), `midgap_fail_L4` (`L=4`, combined), `midgap_rec_L1` (`L=1`, Option B immediate freeze exit) = **140 runs** (~10–20 s).
+- **Stage 6C — Paper-Aligned Workloads, Flow Sizes & Topologies (`artifact_scripts/gap_eval_workloads.py` -> `results/eval_6c_workloads/`):**
+  - Uses empirically derived `(L*, k* x base_rtt)` from Stages 6A & 6B at `4:1` coalescing alongside `baseline_1to1` (original paper reference) and `oblivious`, across:
+    - Flow sizes (`512 KB, 4 MiB, 8 MiB, 16 MiB` + periodic short/medium/long bursts).
+    - Paper traffic patterns (Permutation, Tornado, 32-to-1 Incast, All-to-All, Periodic Ring AllReduce).
+    - Topologies (2-tier 1:1, 3-tier 1:1 with RTT-scaled TTL & BDP, 2-tier 4:1 oversubscribed).
 - **Stage 6D (Optional) — Round-Robin vs. Drain-to-Zero EV Reuse:**
-  - If Stage 6A confirms microburst Avg-FCT inflation even at moderate `L`, evaluate round-robin reuse across valid buffer entries vs. drain-to-zero.
+  - Evaluate round-robin reuse across valid buffer entries vs. drain-to-zero to remove the `L >= 8` ECN microburst penalty identified in Stage 6A.
 
