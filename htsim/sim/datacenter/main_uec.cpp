@@ -118,6 +118,11 @@ int main(int argc, char **argv) {
     string data_collection_dir = "";
     htsim::DataCollector& data_collector = htsim::DataCollector::get_instance();
 
+    // [GAP-REPS] CLI parameters for REPS EV usage lifespan (ACK+Reuse) and timestamp freshness (TTL).
+    int reps_ev_lifespan = 1;
+    double reps_ev_ttl_us = 0.0;
+    string reps_policy = "";
+
     while (i<argc) {
         if (!strcmp(argv[i], "-data_collection_config")) {
             data_collector.InitWithConfig(argv[i+1]);
@@ -197,6 +202,44 @@ int main(int argc, char **argv) {
         } else if (!strcmp(argv[i],"-reps_stats_csv")) {
             // [GAP-REPS instr] Output path for per-flow REPS counters CSV. Off when not given.
             UecSrc::_reps_stats_csv = argv[i+1];
+            i++;
+        } else if (!strcmp(argv[i],"-reps_ev_lifespan")) {
+            // [GAP-REPS] Per-entry EV reuse budget L (default 1 = baseline REPS; L > 1 = ACK+Reuse EVs).
+            if (i + 1 >= argc) {
+                cerr << "-reps_ev_lifespan requires an integer argument >= 1" << endl;
+                exit(1);
+            }
+            reps_ev_lifespan = atoi(argv[i+1]);
+            if (reps_ev_lifespan < 1 || reps_ev_lifespan > 65535) {
+                cerr << "Invalid -reps_ev_lifespan " << reps_ev_lifespan << " (must be in [1, 65535])" << endl;
+                exit(1);
+            }
+            i++;
+        } else if (!strcmp(argv[i],"-reps_ev_ttl_us")) {
+            // [GAP-REPS] EV timestamp freshness TTL in microseconds (default 0 = disabled).
+            if (i + 1 >= argc) {
+                cerr << "-reps_ev_ttl_us requires a numeric argument >= 0" << endl;
+                exit(1);
+            }
+            reps_ev_ttl_us = std::stod(argv[i+1]);
+            if (reps_ev_ttl_us < 0.0) {
+                cerr << "Invalid -reps_ev_ttl_us " << reps_ev_ttl_us << " (must be >= 0)" << endl;
+                exit(1);
+            }
+            i++;
+        } else if (!strcmp(argv[i],"-reps_policy")) {
+            // [GAP-REPS] Ablation mode guard: baseline | lifespan | freshness | combined.
+            if (i + 1 >= argc) {
+                cerr << "-reps_policy requires one of: baseline, lifespan, freshness, combined" << endl;
+                exit(1);
+            }
+            reps_policy = argv[i+1];
+            if (reps_policy != "baseline" && reps_policy != "lifespan" &&
+                reps_policy != "freshness" && reps_policy != "combined") {
+                cerr << "Unknown -reps_policy '" << reps_policy
+                     << "' (expected baseline|lifespan|freshness|combined)" << endl;
+                exit(1);
+            }
             i++;
         } else if (!strcmp(argv[i],"-log_link")) {
             FatTreeSwitch::_log_link_utilization = true;
@@ -594,6 +637,30 @@ int main(int argc, char **argv) {
         i++;
     }
 
+    // [GAP-REPS] Validate -reps_policy orthogonality and apply REPS lifespan/TTL config.
+    if (!reps_policy.empty()) {
+        if (reps_policy == "baseline" && (reps_ev_lifespan != 1 || reps_ev_ttl_us != 0.0)) {
+            cerr << "-reps_policy baseline requires -reps_ev_lifespan 1 and -reps_ev_ttl_us 0" << endl;
+            exit(1);
+        } else if (reps_policy == "lifespan" && (reps_ev_lifespan <= 1 || reps_ev_ttl_us != 0.0)) {
+            cerr << "-reps_policy lifespan requires -reps_ev_lifespan > 1 and -reps_ev_ttl_us 0" << endl;
+            exit(1);
+        } else if (reps_policy == "freshness" && (reps_ev_lifespan != 1 || reps_ev_ttl_us <= 0.0)) {
+            cerr << "-reps_policy freshness requires -reps_ev_lifespan 1 and -reps_ev_ttl_us > 0" << endl;
+            exit(1);
+        } else if (reps_policy == "combined" && (reps_ev_lifespan <= 1 || reps_ev_ttl_us <= 0.0)) {
+            cerr << "-reps_policy combined requires -reps_ev_lifespan > 1 and -reps_ev_ttl_us > 0" << endl;
+            exit(1);
+        }
+    }
+    CircularBufferREPS<int>::setUsableLifetime(reps_ev_lifespan);
+    CircularBufferREPS<int>::setEvTtlPs(static_cast<uint64_t>(reps_ev_ttl_us * 1e6));
+    if (!reps_policy.empty() || reps_ev_lifespan != 1 || reps_ev_ttl_us > 0.0) {
+        cout << "[GAP-REPS] policy=" << (reps_policy.empty() ? "custom" : reps_policy)
+             << " ev_lifespan=" << CircularBufferREPS<int>::repsMaxLifetimeEntropy
+             << " ev_ttl_us=" << reps_ev_ttl_us
+             << " ev_ttl_ps=" << CircularBufferREPS<int>::ev_ttl_ps << endl;
+    }
 
     if (input_fail_on) {
         FAILURE_GENERATOR->read_failure_list();

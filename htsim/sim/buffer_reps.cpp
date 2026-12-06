@@ -4,9 +4,9 @@
 template <typename T> bool CircularBufferREPS<T>::repsUseFreezing = true;
 template <typename T> int CircularBufferREPS<T>::repsBufferSize = 8;
 template <typename T> int CircularBufferREPS<T>::repsMaxLifetimeEntropy = 1;
-template <typename T> bool CircularBufferREPS<T>::compressed_acks = false;
+template <typename T> bool CircularBufferREPS<T>::compressed_acks = false; // [GAP-REPS] Legacy upstream flag; superseded by unified usable_lifetime
+template <typename T> uint64_t CircularBufferREPS<T>::ev_ttl_ps = 0; // [GAP-REPS] 0 = freshness disabled
 template <typename T> uint64_t CircularBufferREPS<T>::exit_freeze_after = 10000000000;
-
 
 // Constructor
 template <typename T>
@@ -15,6 +15,7 @@ CircularBufferREPS<T>::CircularBufferREPS(int bufferSize) : max_size(bufferSize)
     for (int i = 0; i < max_size; i++) {
         buffer[i].isValid = false;
         buffer[i].usable_lifetime = 0;
+        buffer[i].insert_timestamp = 0; // [GAP-REPS]
     }
 }
 
@@ -22,7 +23,7 @@ CircularBufferREPS<T>::CircularBufferREPS(int bufferSize) : max_size(bufferSize)
 template <typename T> CircularBufferREPS<T>::~CircularBufferREPS() { delete[] buffer; }
 
 // Adds an element to the buffer
-template <typename T> void CircularBufferREPS<T>::add(T element) {
+template <typename T> void CircularBufferREPS<T>::add(T element, uint64_t now_ps) {
     /* if (isFrozenMode()) {
         // If the element is contained in the buffer, return
         printf("elment is %d, max size is %d\n", element, max_size);
@@ -37,7 +38,8 @@ template <typename T> void CircularBufferREPS<T>::add(T element) {
     }
     buffer[head].value = element;
     buffer[head].isValid = true;
-    buffer[head].usable_lifetime = repsMaxLifetimeEntropy;
+    buffer[head].usable_lifetime = static_cast<uint16_t>(repsMaxLifetimeEntropy);
+    buffer[head].insert_timestamp = now_ps; // [GAP-REPS] record confirmation timestamp
     head = (head + 1) % max_size;
 
     if (number_fresh_entropies > max_size) {
@@ -52,6 +54,34 @@ template <typename T> void CircularBufferREPS<T>::add(T element) {
         "(%d), num_valid %d\n",
         head, head_forzen_mode, tail, count, number_fresh_entropies, element,
         buffer[head].usable_lifetime, numValid()); */
+}
+
+// [GAP-REPS] Evicts valid entries older than ev_ttl_ps from the oldest fresh slot forward.
+// Safe in normal mode because entries are appended at head in non-decreasing timestamp order,
+// keeping remaining valid entries contiguous right behind head.
+template <typename T> int CircularBufferREPS<T>::evict_expired(uint64_t now_ps) {
+    if (ev_ttl_ps == 0 || count == 0 || number_fresh_entropies == 0) {
+        return 0;
+    }
+
+    int evicted = 0;
+    while (number_fresh_entropies > 0) {
+        int offset = (head - number_fresh_entropies + max_size) % max_size;
+        if (!buffer[offset].isValid) {
+            number_fresh_entropies--;
+            continue;
+        }
+        if (now_ps >= buffer[offset].insert_timestamp &&
+            (now_ps - buffer[offset].insert_timestamp) > ev_ttl_ps) {
+            buffer[offset].isValid = false;
+            buffer[offset].usable_lifetime = 0;
+            number_fresh_entropies--;
+            evicted++;
+        } else {
+            break;
+        }
+    }
+    return evicted;
 }
 
 // Removes an element from the buffer
@@ -94,13 +124,12 @@ template <typename T> T CircularBufferREPS<T>::remove_earliest_fresh() {
     }
     T element = buffer[offset].value;
 
-    if (compressed_acks) {
+    // [GAP-REPS] Unified drain-to-zero lifespan decrement (L = 1 invalidates on first use,
+    // reproducing baseline REPS; L > 1 reuses each cached EV up to L times).
+    if (buffer[offset].usable_lifetime > 0) {
         buffer[offset].usable_lifetime--;
-        if (buffer[offset].usable_lifetime <= 0) {
-            buffer[offset].isValid = false;
-            number_fresh_entropies--;
-        }
-    } else {
+    }
+    if (buffer[offset].usable_lifetime == 0) {
         buffer[offset].isValid = false;
         number_fresh_entropies--;
     }
@@ -122,11 +151,12 @@ template <typename T> T CircularBufferREPS<T>::remove_earliest_round() {
     }
 
     int idx_to_use = mostValidIdx();
-    buffer[idx_to_use].usable_lifetime--;
-    if (buffer[idx_to_use].usable_lifetime <= 0) {
+    if (buffer[idx_to_use].usable_lifetime > 0) {
+        buffer[idx_to_use].usable_lifetime--;
+    }
+    if (buffer[idx_to_use].usable_lifetime == 0) {
         buffer[idx_to_use].isValid = false;
         number_fresh_entropies--;
-        buffer[idx_to_use].usable_lifetime = 0;
     }
     return buffer[idx_to_use].value;
 }
@@ -144,19 +174,16 @@ template <typename T> T CircularBufferREPS<T>::remove_frozen() {
 
     T element = buffer[head_forzen_mode].value;
 
-    if (compressed_acks) {
+    // [GAP-REPS] Unified drain-to-zero decrement in freezing mode (matches remove_earliest_fresh;
+    // L = 1 behaves identically to baseline REPS).
+    if (buffer[head_forzen_mode].usable_lifetime > 0) {
         buffer[head_forzen_mode].usable_lifetime--;
-        if (buffer[head_forzen_mode].usable_lifetime < 0) {
-            buffer[head_forzen_mode].isValid = false;
-            if (old_validity) {
-                number_fresh_entropies--;
-            }
-        }
-    } else {
+    }
+    if (buffer[head_forzen_mode].usable_lifetime == 0) {
+        buffer[head_forzen_mode].isValid = false;
         if (old_validity) {
             number_fresh_entropies--;
         }
-        buffer[head_forzen_mode].isValid = false;
     }
 
     head_forzen_mode = (head_forzen_mode + 1) % getSize();
@@ -187,6 +214,7 @@ template <typename T> void CircularBufferREPS<T>::resetBuffer() {
         buffer[i].value = 0;
         buffer[i].isValid = false;
         buffer[i].usable_lifetime = 0;
+        buffer[i].insert_timestamp = 0; // [GAP-REPS]
     }
     head = 0;
     tail = 0;
@@ -207,7 +235,7 @@ template <typename T> bool CircularBufferREPS<T>::isEmpty() const { return count
 
 // Checks if the buffer is empty
 template <typename T> int CircularBufferREPS<T>::mostValidIdx() const {
-    int max_lifetime = 0;
+    uint16_t max_lifetime = 0;
     int idx_max_lifetime = -1;
     for (int i = 0; i < max_size; i++) {
         if (buffer[i].isValid && buffer[i].usable_lifetime > max_lifetime) {

@@ -1023,7 +1023,7 @@ void UecSrc::writeRepsStatsRow(bool finished) {
                           "random_ev_packets,cached_ev_packets,ack_ecn,ack_no_ecn,cache_inserts,"
                           "cache_reuses,cache_empty_sends,explore_sends,frozen_stale_sends,"
                           "freeze_entries,freeze_exits,inherited,started_frozen,cwnd_start,"
-                          "cwnd_end,cwnd_min,maxwnd\n";
+                          "cwnd_end,cwnd_min,maxwnd,stale_evictions\n";
     }
     _reps_stats_written = true;
     const RepsStats& s = _reps_stats;
@@ -1036,6 +1036,7 @@ void UecSrc::writeRepsStatsRow(bool finished) {
                    << s.frozen_stale_sends << ',' << s.freeze_entries << ',' << s.freeze_exits
                    << ',' << s.inherited << ',' << s.started_frozen << ',' << s.cwnd_start
                    << ',' << _cwnd << ',' << s.cwnd_min << ',' << _maxwnd   // cwnd_end = now
+                   << ',' << s.stale_evictions
                    << '\n';
 }
 
@@ -2050,6 +2051,19 @@ void UecSrc::startFlow() {
         working_path_ecmp_mp = CONNECTION_INFO_MAP[_src_dst].working_path_ecmp_mp;
         _reps_stats.inherited = true;                           // [GAP-REPS instr]
     }
+    // [GAP-REPS] Option B: when TTL freshness is enabled, exit an already-expired inherited
+    // freeze immediately at startFlow() instead of replaying stale EVs for a full BDP before
+    // the first ACK triggers the lazy freeze-exit check in processEv_freezing().
+    if (_load_balancing_algo == FREEZING &&
+        CircularBufferREPS<int>::ev_ttl_ps > 0 &&
+        circular_buffer_reps->isFrozenMode() &&
+        eventlist().now() > circular_buffer_reps->can_exit_frozen_mode) {
+        circular_buffer_reps->setFrozenMode(false);
+        circular_buffer_reps->resetBuffer();
+        circular_buffer_reps->explore_counter = _bdp / _mtu;
+        _reps_stats.freeze_exits++;
+        printf("%s exited expired freezing mode at startFlow %lu\n", _name.c_str(), eventlist().now() / 1000);
+    }
     // [GAP-REPS instr] Snapshot of the state this flow starts with (cold or inherited).
     _reps_stats.started_frozen = circular_buffer_reps->isFrozenMode();
     _reps_stats.cwnd_start = _cwnd;
@@ -2479,9 +2493,14 @@ uint16_t UecSrc::nextEntropy_freezing(){
             return circular_buffer_reps->remove_frozen();
         }
     } else {
+        // [GAP-REPS] Evict stale EVs older than ev_ttl_ps in normal mode (no-op when ev_ttl_ps == 0).
+        // Freezing mode bypasses TTL above so active failure avoidance is not disrupted.
+        if (CircularBufferREPS<int>::ev_ttl_ps > 0) {
+            _reps_stats.stale_evictions += circular_buffer_reps->evict_expired(eventlist().now());
+        }
         if (circular_buffer_reps->isEmpty() || circular_buffer_reps->getNumberFreshEntropies() == 0) {
             _reps_stats.random_ev_packets++;                    // [GAP-REPS instr] random: no fresh EV
-            _reps_stats.cache_empty_sends++;                    //   (cold start / cache drained by ECN)
+            _reps_stats.cache_empty_sends++;                    //   (cold start / cache drained by ECN or TTL)
             return _crt_path = rand() % _no_of_paths;
         } else {
             _reps_stats.cached_ev_packets++;                    // [GAP-REPS instr] cached: recycle oldest
@@ -2510,10 +2529,10 @@ void UecSrc::processEv_freezing(uint16_t path_id, PathFeedback feedback) {
     }
 
     if ((feedback == PATH_GOOD) && !circular_buffer_reps->isFrozenMode()) {
-        circular_buffer_reps->add(path_id);
+        circular_buffer_reps->add(path_id, eventlist().now());  // [GAP-REPS] record insert_timestamp
         _reps_stats.cache_inserts++;                            // [GAP-REPS instr] unmarked ACK -> EV cached
     } else if (circular_buffer_reps->isFrozenMode() && (feedback == PATH_GOOD)) {
-        circular_buffer_reps->add(path_id);
+        circular_buffer_reps->add(path_id, eventlist().now());  // [GAP-REPS] record insert_timestamp
         _reps_stats.cache_inserts++;                            // [GAP-REPS instr] same, while frozen
     }
 }

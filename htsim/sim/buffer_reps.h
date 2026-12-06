@@ -10,9 +10,10 @@ template <typename T> class CircularBufferREPS {
     struct Element {
         T value;
         bool isValid;
-        int usable_lifetime = 0;
+        uint16_t usable_lifetime = 0;   // [GAP-REPS] remaining reuse budget (drain-to-zero)
+        uint64_t insert_timestamp = 0;  // [GAP-REPS] simtime_picosec when EV was cached
 
-        Element() : value(T()), isValid(false) {}
+        Element() : value(T()), isValid(false), usable_lifetime(0), insert_timestamp(0) {}
     };
 
     Element *buffer; // Pointer to dynamically allocated buffer array
@@ -30,7 +31,8 @@ template <typename T> class CircularBufferREPS {
   public:
     CircularBufferREPS(int bufferSize = 10); // Default size is 10
     ~CircularBufferREPS();
-    void add(T element);
+    void add(T element, uint64_t now_ps = 0); // [GAP-REPS] now_ps records insert_timestamp
+    int evict_expired(uint64_t now_ps);       // [GAP-REPS] evict oldest valid EVs older than ev_ttl_ps
     T remove();
     T remove_earliest_fresh();
     T remove_earliest_round();
@@ -55,15 +57,19 @@ template <typename T> class CircularBufferREPS {
     static void setUseFreezing(bool enable_freezing_mode) { repsUseFreezing = enable_freezing_mode; };
     static void setBufferSize(int buff_size) { repsBufferSize = buff_size; };
     static void setUsableLifetime(int max_life) {
-        repsMaxLifetimeEntropy = max_life;
-        if (repsMaxLifetimeEntropy > 1) {
-            compressed_acks = true;
-        }
+        // [GAP-REPS] Configure per-entry EV reuse budget (L >= 1; L = 1 is baseline REPS).
+        repsMaxLifetimeEntropy = (max_life < 1) ? 1 : max_life;
+        compressed_acks = (repsMaxLifetimeEntropy > 1);
+    };
+    static void setEvTtlPs(uint64_t ttl_ps) {
+        // [GAP-REPS] Configure EV freshness TTL in picoseconds (0 disables freshness check).
+        ev_ttl_ps = ttl_ps;
     };
     static bool repsUseFreezing;
     static int repsBufferSize;
     static int repsMaxLifetimeEntropy;
-    static bool compressed_acks;
+    static bool compressed_acks;        // [GAP-REPS] Legacy upstream flag; kept for compatibility (superseded by unified usable_lifetime >= 1)
+    static uint64_t ev_ttl_ps;          // [GAP-REPS] 0 = freshness check disabled
 
     uint64_t can_enter_frozen_mode = 0;
     uint64_t can_exit_frozen_mode = 0;

@@ -322,6 +322,7 @@ public:
         uint64_t frozen_stale_sends = 0;    // frozen-mode replay of an entry already invalid
         uint64_t freeze_entries = 0;
         uint64_t freeze_exits = 0;
+        uint64_t stale_evictions = 0;       // [GAP-REPS] cached EVs evicted by TTL before reuse
         // [GAP-REPS instr] Inherited-state snapshot (all algorithms): separates the cwnd
         // carry-over of -connections_mapping from the REPS buffer carry-over.
         bool inherited = false;             // state restored from CONNECTION_INFO_MAP at start
@@ -846,7 +847,7 @@ class UecSink : public DataReceiver {
 
     //received payload bytes, used to decide when flow has finished.
     mem_b _received_bytes;
-    uint16_t _accepted_bytes;
+    uint32_t _accepted_bytes; // [GAP-REPS] widened from uint16_t to prevent overflow at 16:1 ACK coalescing
 
     //used to help the sender slide his window.
     uint64_t _recvd_bytes;
